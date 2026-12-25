@@ -1,0 +1,63 @@
+{
+  "responseContext": {"visitorData": "fixture"},
+  "contents": {
+    "twoColumnWatchNextResults": {
+      "results": {
+        "results": {
+          "contents": [
+            {
+              "videoPrimaryInfoRenderer": {
+                "title": {"runs": [{"text": "Iranian Jazz • Like Tears In Rain | 1 Hour Lofi Jazz Fusion"}]},
+                "viewCount": {"videoViewCountRenderer": {"viewCount": {"simpleText": "1 234 vues"}}}
+              }
+            },
+            {
+              "videoSecondaryInfoRenderer": {
+                "owner": {
+                  "videoOwnerRenderer": {
+                    "title": {"runs": [{"text": "Qajar Jazz"}]},
+                    "navigationEndpoint": {
+                      "browseEndpoint": {
+                        "browseId": "UC6Xw8Jrwf009nHTV165UuQw",
+                        "canonicalBaseUrl": "/@Qajarjazz"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "engagementPanels": [
+    {
+      "engagementPanelSectionListRenderer": {
+        "content": {
+          "structuredDescriptionContentRenderer": {
+            "items": [
+              {"expandableVideoDescriptionBodyRenderer": {"descriptionBodyText": {"runs": [{"text": "Description"}]}}},
+              {
+                "howThisWasMadeSectionViewModel": {
+                  "bodyText": {
+                    "commandRuns": [
+                      {
+                        "onTap": {
+                          "innertubeCommand": {
+                            "commandMetadata": {"webCommandMetadata": {"url": "//support.google.com/youtube/answer/15447836?hl=fr"}},
+                            "urlEndpoint": {"url": "//support.google.com/youtube/answer/15447836?hl=fr"}
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

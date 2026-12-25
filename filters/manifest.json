@@ -1,0 +1,675 @@
+{
+  "schema": 1,
+  "name": "AIYBBloc — filtres dynamiques",
+  "version": "2026.12.25.130829",
+  "updated": "2026-12-25",
+  "ttl_hours": 6,
+  "youtubeLabel": {
+    "articleIds": [
+      "15447836"
+    ],
+    "excludeArticleIds": [
+      "15569972"
+    ],
+    "phrases": [
+      "Altered or synthetic content",
+      "Sound or visuals were significantly edited or digitally generated",
+      "Des sons ou des images ont été modifiés ou entièrement générés"
+    ]
+  },
+  "channels": [
+    {
+      "id": "UCT-AyqKMevOEE7Vmtnu7Vgg",
+      "handle": "@iavisiondrama12",
+      "name": "IA Vision Drama",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCTEtS4XaJE1jwnGJusTz_vg",
+      "handle": "@acousticpulse_02",
+      "name": "Acoustic Pulse",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCu1zTdgFN9XRUo_pNE-E5OQ",
+      "handle": "@africaamaze",
+      "name": "Africa Amaze",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC1zN9CuQyYTf6BD78CcJ5vg",
+      "handle": "@afrosoundlab-d6x6c",
+      "name": "Afro Sound Lab",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCW4LX1ipljBlPJl7sqoq-Nw",
+      "handle": "@afrosonicwave",
+      "name": "Afrosonic Wave",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCm7j73TXXx3fWHaPiDJUnZQ",
+      "handle": "@aiasmrrealms",
+      "name": "AI ASMR Realms",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC7epYXoxGQlErIpBOYoCj9A",
+      "handle": "@aiautomationlabs",
+      "name": "AI Automation Labs",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCJ8KjNJsg67Av7iKBSW4qkg",
+      "handle": "@ai_music_atlas",
+      "name": "AI Music Atlas",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCQq1I8KoTkjEfh_49-QirrA",
+      "handle": "@ai_storytelling_bysunshine",
+      "name": "AI STORIES BY SUNSHINE",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC2do8rltlVPh_vuTA5Nf-9w",
+      "handle": "@aigamgak",
+      "name": "AI 감각놀이터",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCI8iJhE_xIP3okyOL0La_vA",
+      "handle": "@aisheva",
+      "name": "AIMusic house",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCmPUIbo50dBx9Zw6H1XwprA",
+      "handle": "@aiquetunesmusic",
+      "name": "Aique Tunes Music",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCyDpUoFK6jvDXvOyfR5KnWQ",
+      "handle": "@ajidramahouse",
+      "name": "AJI DRAMA HOUSE",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCE0sDgRCLFWrEuc6TIiGsng",
+      "handle": "@alerteia",
+      "name": "Alerte IA",
+      "reason": "Label IA YouTube (4/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSv6yFaQNXsREPp8wTErxrQ",
+      "handle": "@allinoneideaexchange",
+      "name": "ALL In One Idea Exchange",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UChxAoDoeE_tdHs6v8um-lUQ",
+      "handle": "@aiasmratlas",
+      "name": "ASMR Atlas",
+      "reason": "Label IA YouTube (3/3 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCpm5YvoPAO9cBVHW6-xZozQ",
+      "handle": "@asmr-sleep-ai-n4k",
+      "name": "ASMR-SLEEP-AI",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCL50hdtaODrsZrkBHkDVceQ",
+      "handle": "@audiovibedj",
+      "name": "Audio Vibe DJ",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSKpgK7oMtZNE7Go9D85qgA",
+      "handle": "@builtfromnothingnob",
+      "name": "Built From Nothing",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCINiuocusMNm66kRpNN3kMg",
+      "handle": "@butterbloom01",
+      "name": "ButterBloom",
+      "reason": "Label IA YouTube (5/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC09OjGkeQzJqo9TePo6xMWw",
+      "handle": "@charlesaiart",
+      "name": "Charles AI Art",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCeepBVc08pwpymSh6rUFvDQ",
+      "handle": "@aimusicpreneur",
+      "name": "Chris Wieduwilt (The AI Musicpreneur)",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCjtNvSRkGYw2n_fITp5ZUzQ",
+      "handle": "@cinedreamstoriess",
+      "name": "CineDream Stories",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCClZiNLIqCqMAiLDLETO6Zw",
+      "handle": "@craftcozyroom",
+      "name": "CraftCozy Room",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCrHvF5a9bmXlRCToROQq7eA",
+      "handle": "@cr%c3%a9asonia",
+      "name": "CréaSon IA",
+      "reason": "Label IA YouTube (6/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCGt6xJN1GUNseRIeQcmjGmw",
+      "handle": "@dammiestoryhaven",
+      "name": "Dammie Story Haven",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC3FQ2LlsFt-XMwK2blV4Y3g",
+      "handle": "@effect228musiclab",
+      "name": "Effect 228 Music Lab",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC43FCgH7pscdJ9ZISj1eccw",
+      "handle": "@fantasyallureai",
+      "name": "Fantasy Allure AI",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCVQI833bkoXdG9-LOZjDPuA",
+      "handle": "@farvi_creates",
+      "name": "Farvi Creates",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCMbSQJd_jezHkxr72EfzFow",
+      "handle": "@filmsfromnowhere",
+      "name": "FILMS FROM NOWHERE",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCDDVnAUJjVG5bZHA4gCnKGA",
+      "handle": "@fruitfulaii",
+      "name": "fruitfulAi",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCF1ISwPjmw1rPjECn1pfUKg",
+      "handle": "@genguai",
+      "name": "Gengu AI",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCOGlIoVTya6oBHdcYyOXJJA",
+      "handle": "@georgeclicks",
+      "name": "George Clicks",
+      "reason": "Label IA YouTube (4/7 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCB5bSDtlebAiUMEsXgvKbFQ",
+      "handle": "@goldencourtyardtv",
+      "name": "Golden Courtyard TV",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC7-KEwXVjeWKL7Cpy23ehdg",
+      "handle": "@heartbeats-o4b",
+      "name": "Heartbeats & secrets Ai",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCD-nfm9SCJL4k7C34Dr7vKw",
+      "handle": "@heartechoaimusic",
+      "name": "HeartEcho AI Music",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCh13OyDSm-Kb8ij3yZArtFg",
+      "handle": "@higgsfieldai",
+      "name": "Higgsfield AI",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC1KhJt_bOM0o3nQpq2IWXLA",
+      "handle": "@higgsfieldanimation",
+      "name": "Higgsfield Animation",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCCEA0q2DgJo7ABvEIw-aX_A",
+      "handle": "@griotia.afrique",
+      "name": "Histoire Africaine IA",
+      "reason": "Label IA YouTube (5/5 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCKJHRXId6eI4H5ZbwRLTZKg",
+      "handle": "@conteafricain07",
+      "name": "Histoires Africaines de Wendy",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCn1hC2F5hyae0Mn31tGQHyg",
+      "handle": "@history_dormant",
+      "name": "History Dormant",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC3rD8YrmM2Q9UIqBP7abDIA",
+      "handle": "@invisiblesystemhq",
+      "name": "Invisible System",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCG0sRL6J1x62Y-FQTrJmP1w",
+      "handle": "@noisygroup",
+      "name": "JOEY",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCxvWabMqFL0kQ27H3pGgz5w",
+      "handle": "@karmaaifilms",
+      "name": "Karma ai films",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCDHy_qf3CJ8azlfbJKEGIHw",
+      "handle": "@kaye.creates",
+      "name": "kaye.creatives",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCMZ8aE1-4iNX2NGyhfkcj7Q",
+      "handle": "@iazick",
+      "name": "l'Ia-zick",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCi_rJN_R0ReoouLaN0Gw7Rg",
+      "handle": "@leshistoiresdealia",
+      "name": "Les Histoires de Alia",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC6TeMc3vwwY_SmlXI8vzKFg",
+      "handle": "@leshistoiresda%c3%afcha",
+      "name": "Les histoires d’aïcha",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC1MatseEasmuMvl6NqtObPA",
+      "handle": "@leshistoiresincroyables-l5y",
+      "name": "Les histoires incroyables de Mel et Roméo",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSP_6fKbRn-3Y-pLBXXwOGA",
+      "handle": "@kurisamiasmr",
+      "name": "Liliya-Damirovna ASMR",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCpinW7ZtzS1BfJurYcUPdlQ",
+      "handle": "@lenversstories",
+      "name": "L’ENVERS STORIES",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCv3ZocWMnZw3aljHs4irOzA",
+      "handle": "@malvaai",
+      "name": "Malva AI",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCXDJro9UJ_TcfTaa9nLUpxg",
+      "handle": "@aimusicdiscoverer",
+      "name": "Melodyana",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCDXTVfxjleX32SWTYg0oqZA",
+      "handle": "@monsieurseby",
+      "name": "Monsieur Seby",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC5ru5jp4j-w7yxm_DZmy4Zg",
+      "handle": "@musiqpromos",
+      "name": "Musiq Promos",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCcLB3F7VdnnOy3p2C86zXTw",
+      "handle": "@%e1%80%99%e1%80%bc%e1%80%94%e1%80%ba%e1%80%99%e1%80%acai%e1%80%9e%e1%80%ae%e1%80%81%e1%80%bb%e1%80%84%e1%80%ba%e1%80%b8%e1%80%99%e1%80%bb%e1%80%ac%e1%80%b8",
+      "name": "Myanmar AI Cover Songs",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UClhi0i7HtHNlfvp6pSqI99w",
+      "handle": "@nao_music_b",
+      "name": "Nao Music",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCS_gThFRoaFUUQ5l1K8TIIw",
+      "handle": "@nexusglobalfilms",
+      "name": "Nexus Global Entertainment",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSE4qvNWqhl-Sf6yP77zkNA",
+      "handle": "@north1woodstudios",
+      "name": "NORTHWOOD STUDIOS",
+      "reason": "Label IA YouTube (5/5 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSw6ioYa5xF7xlSgHjc2Smg",
+      "handle": "@novdrama-tv",
+      "name": "Nov Drama",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCfA6eTg6qEaiP1odiY_m34w",
+      "handle": "@patrickassale",
+      "name": "Patrick Assalé",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCaFvdK9wInIBKaMEffezz8A",
+      "handle": "@rapgameia",
+      "name": "Rap Game IA",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCldnLLYMXEISsAtGEV7UPzQ",
+      "handle": "@sanji_chien",
+      "name": "Sanji Nai-Chien",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCOsf3vEnKoGtX88lhX6mcig",
+      "handle": "@silenteuphoria",
+      "name": "Silent Euphoria",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC_88WzHNwMSZJU75yQTXKfg",
+      "handle": "@silknoiseasmr",
+      "name": "Silk Noise ASMR",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCFiCqUkeiXpQnbnh9wRjSMw",
+      "handle": "@sirgrin",
+      "name": "Sir Grin",
+      "reason": "Label IA YouTube (5/5 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCqgLd5iEi7hTBjy7L3EOWug",
+      "handle": "@skylight215",
+      "name": "SkyLight",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCX6feGqpBoJ9vbZJTlVUVjQ",
+      "handle": "@sunozoneai",
+      "name": "Suno Zone",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCjE5IGmFPA2yeHyXBXpozCw",
+      "handle": "@surrealverse_asmr",
+      "name": "SurrealVerse_ASMR",
+      "reason": "Label IA YouTube (4/4 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCCchXgzkM1cyHvgquSqi-lA",
+      "handle": "@surreverb",
+      "name": "Surreverb",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCugg551hiW5FluZNZWlRZYw",
+      "handle": "@sweettheater-m5b",
+      "name": "Sweet Theater",
+      "reason": "Label IA YouTube (6/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCTD8IAclmrXqy7CPHJDfZ9g",
+      "handle": "@tcai987",
+      "name": "TCAI 987",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCwQjQ4WrqXQcVUe2HNpd9Mg",
+      "handle": "@teermovi",
+      "name": "Teer",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCg_jCDmpxYbwv6PIikLUe-Q",
+      "handle": "@teki.english",
+      "name": "TEKI English",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC_nj6WzkSi5qp_goeazd8vg",
+      "handle": "@thefinalframe-j2e",
+      "name": "THE FINAL FRAME",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCGBqkakG1XpPyrY1deesPBw",
+      "handle": "@theflofactory",
+      "name": "The Flo Factory",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCpizx5k3N-KfXV0Eihm0-NQ",
+      "handle": "@aivelvetromance",
+      "name": "Velvet Romance",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCsRrK1EcNaFfqZaKCvd7KNA",
+      "handle": "@vibedynastyrecords",
+      "name": "Vibe Dynasty Records",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCqM1J6bXg5sqPZMZsmvxNWg",
+      "handle": "@vihannah-aiart",
+      "name": "Vihannah",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCd0PDml4X0ZwpUPEcl30JPA",
+      "handle": "@vikasbhaitech01",
+      "name": "Vikas bhai tech",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCrAfD6EC9JrviNXngev57Bw",
+      "handle": "@vvipmusicworld",
+      "name": "VVIP Music World",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCLp2cR0NxY60YM5FwabfgnQ",
+      "handle": "@vibevaultmusic",
+      "name": "VVM Lofi",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCPXLNTiRf_YOxM5-OB73CnA",
+      "handle": "@woomproduct",
+      "name": "Woom Product",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCVN2UlL0_zfh8MNAD-tSjLA",
+      "handle": "@worldmusicempier",
+      "name": "World Music Empire",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCbf0Ncx1U752KNhaHhCSiOQ",
+      "handle": "@zenaya2025",
+      "name": "Zenaya",
+      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCDd_M_WwaciWUpt3wFVSrHw",
+      "handle": "@%c3%89chosdafrique-c1s",
+      "name": "Échos d’Afrique",
+      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "added": "2026-12-25"
+    }
+  ],
+  "allow": {
+    "channels": []
+  },
+  "keywords": {
+    "title": [
+      {
+        "pattern": "\\b(?:made|generated|created|produced|written|composed|voiced|sung|animated|narrated)\\s+(?:with|by|using)\\s+(?:an?\\s+)?(?:ai|a\\.i\\.|artificial intelligence)\\b",
+        "weight": 0.95,
+        "reason": "mention explicite « made/generated with AI »",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      },
+      {
+        "pattern": "\\b(?:ai|a\\.i\\.)[\\s_-]+(?:generated|created|composed|written|voiced|synthesized|music|songs?|covers?|art|films?|movies?|stor(?:y|ies)|voice|vocals?|lyrics|videos?|animations?|slop|dance|anthem|beats?|tracks?|albums?|artists?|singers?|remix|playlists?|asmr|documentar(?:y|ies)|facts?|trailers?|shorts?)\\b",
+        "weight": 0.9,
+        "reason": "« AI » associé à un contenu",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      },
+      {
+        "pattern": "\\b(?:g[ée]n[ée]r[ée]e?s?|cr[ée][ée]e?s?|compos[ée]e?s?|[ée]crite?s?|produite?s?|faite?s?|r[ée]alis[ée]e?s?)\\s+(?:par|avec|via|gr[âa]ce [àa])\\s+(?:l['’]\\s*)?(?:ia|a\\.i\\.|intelligence artificielle)\\b",
+        "weight": 0.95,
+        "reason": "mention explicite « généré par IA »",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      },
+      {
+        "pattern": "\\b(?:ia|intelligence artificielle)[\\s_-]+(?:g[ée]n[ée]r[ée]e?|musique|chansons?|voix|films?|histoires?|art|clips?|covers?|animations?|documentaires?)(?![a-zàâçéèêëîïôûùüÿœ])",
+        "weight": 0.9,
+        "reason": "« IA » associé à un contenu",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      },
+      {
+        "pattern": "\\b(?:suno|udio|riffusion|elevenlabs|midjourney|dall-?e|stable diffusion|sora|veo|runway|kling|pika|luma)\\b",
+        "weight": 0.88,
+        "reason": "outil de génération IA nommé",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      },
+      {
+        "pattern": "#(?:ai|ia)(?:art|music|musique|cover|song|film|generated|g[ée]n[ée]r[ée]|video|videos|content|slop)(?![a-zàâçéèêëîïôûùüÿœ])",
+        "weight": 0.92,
+        "reason": "hashtag IA explicite",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      }
+    ],
+    "channelName": [
+      {
+        "pattern": "\\b(?:ai|ia)[\\s_.-]*(?:music|songs?|art|studio|labs?|films?|stories|story|voice|generated|world|beats|tracks?|vibes?|anthems?|cover|loops?|tunes?|melodies|m[ée]lodie|covers?)\\b",
+        "weight": 0.85,
+        "reason": "marqueur IA dans le nom",
+        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+      }
+    ]
+  }
+}

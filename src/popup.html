@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIYBBloc</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img src="../icons/icon48.png" alt="" width="32" height="32" />
+      <div>
+        <h1>AIYBBloc</h1>
+        <p>Filtre IA pour YouTube</p>
+      </div>
+      <label class="switch" title="Activer / désactiver le filtre">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label for="mode">Mode d'action</label>
+        <select id="mode">
+          <option value="hide">Masquer la carte</option>
+          <option value="dim">Atténuer la carte</option>
+          <option value="badge">Badge seulement</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="threshold">Sensibilité</label>
+        <select id="threshold">
+          <option value="0.8">Standard</option>
+          <option value="0.6">Stricte</option>
+          <option value="0.95">Prudente (labels et chaînes sûres)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Signaux de détection</h2>
+      <label class="check"><input type="checkbox" id="useLabels" /> <span>Label officiel YouTube (recommandé)</span></label>
+      <label class="check"><input type="checkbox" id="useChannels" /> <span>Liste de chaînes IA (manifeste)</span></label>
+      <label class="check"><input type="checkbox" id="useKeywords" /> <span>Mots-clés titre et nom de chaîne</span></label>
+      <label class="check"><input type="checkbox" id="useLearned" /> <span>Chaînes apprises automatiquement</span></label>
+      <label class="check"><input type="checkbox" id="showWatchBanner" /> <span>Bandeau sur la page d'une vidéo IA</span></label>
+    </section>
+
+    <section class="card">
+      <div class="spread">
+        <h2>Filtres dynamiques</h2>
+        <button class="btn" id="refreshFilters" type="button">Mettre à jour</button>
+      </div>
+      <dl class="meta">
+        <div><dt>Version</dt><dd id="fVersion">—</dd></div>
+        <div><dt>Mise à jour</dt><dd id="fFetched">—</dd></div>
+        <div><dt>Chaînes</dt><dd id="fChannels">—</dd></div>
+        <div><dt>Règles mots-clés</dt><dd id="fKeywords">—</dd></div>
+      </dl>
+      <p class="status" id="refreshStatus"></p>
+    </section>
+
+    <section class="card">
+      <div class="spread">
+        <h2>Activité</h2>
+        <button class="btn btn-ghost" id="clearLabels" type="button" title="Efface le cache local des labels IA">Vider le cache</button>
+      </div>
+      <div class="stats">
+        <div><strong id="sToday">0</strong><span>Aujourd'hui</span></div>
+        <div><strong id="sTotal">0</strong><span>Total masquées</span></div>
+        <div><strong id="sCache">0</strong><span>Labels en cache</span></div>
+      </div>
+      <p class="hint" id="blockedCounts"></p>
+    </section>
+
+    <footer class="foot">
+      Tout se passe dans votre navigateur. Filtres mis à jour depuis
+      <a href="https://github.com/afrikteck/AIYBBloc" target="_blank" rel="noreferrer">notre dépôt</a>.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

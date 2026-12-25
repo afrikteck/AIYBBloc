@@ -1,0 +1,207 @@
+# AIYBBloc — Filtre IA pour YouTube
+
+Extension de navigateur (Firefox et Chromium) qui masque ou atténue les vidéos
+YouTube générées ou modifiées par IA. Tout fonctionne localement dans votre
+navigateur, sans compte tiers ni service externe.
+
+## Ce que fait l'extension
+
+AIYBBloc combine quatre signaux, du plus fiable au plus indicatif :
+
+1. **Label officiel YouTube** — lecture du bloc « Comment cette vidéo a été
+   réalisée » via InnerTube (`/next`). Le label IA est reconnu par l'article
+   d'aide `15447836` (« Des sons ou des images ont été modifiés ou entièrement
+   générés ») ou ses formulations équivalentes. L'article `15569972` (doublage
+   automatique) est explicitement exclu, et seul le bloc dédié est lu afin
+   qu'un simple lien vers l'article dans une description ne déclenche rien.
+2. **Liste de chaînes vérifiées** — chaînes dont plusieurs vidéos récentes
+   portent réellement le label officiel (voir `filters/manifest.json`).
+3. **Mots-clés pondérés** — règles sur le titre et le nom de chaîne
+   (« généré par IA », « AI music », outils de génération, hashtags…), avec un
+   score combiné et un seuil de sensibilité.
+4. **Chaînes apprises** — dès que deux vidéos d'une même chaîne sont vues avec
+   le label IA, ses autres vidéos sont filtrées localement.
+
+Vous gardez la main : bouton **Afficher** sur chaque carte filtrée,
+**Ne plus filtrer cette chaîne**, et réglages complets dans le popup
+(activation, mode d'action, sensibilité, signaux, bandeau page vidéo).
+
+### Modes d'action
+
+- **Masquer la carte** : remplacée par un encart discret avec les raisons du
+  filtrage et les boutons d'action.
+- **Atténuer la carte** : carte grisée et désaturée, avec les mêmes boutons.
+- **Badge seulement** : la carte reste lisible, un petit badge « IA » signale
+  le filtrage.
+
+Sur une page de lecture, un bandeau rappelle que la vidéo est signalée, avec
+« Voir quand même » et « Ne plus filtrer cette chaîne ».
+
+## Installation
+
+### Firefox (version recommandée)
+
+1. Construire l'extension :
+
+   ```bash
+   python3 tools/build.py
+   ```
+
+2. Ouvrir `about:debugging#/runtime/this-firefox`.
+3. Cliquer sur **Charger un module temporaire…** et choisir :
+   `dist/firefox/manifest.json`.
+4. Épingler l'icône AIYBBloc dans la barre d'outils.
+
+Le dossier `dist/firefox/` utilise une page d'arrière-plan événementielle
+(`background.scripts`), adaptée à Firefox. L'archive
+`dist/AIYBBloc-<version>-firefox.zip` sert de base pour une soumission sur
+addons.mozilla.org (signature obligatoire pour une installation permanente).
+
+### Chromium / Chrome
+
+1. Ouvrir `chrome://extensions`, activer le **Mode développeur**.
+2. Cliquer sur **Charger l'extension non empaquetée** et choisir
+   `dist/chrome/`.
+3. L'archive `dist/AIYBBloc-<version>-chrome.zip` peut être publiée sur le
+   Chrome Web Store.
+
+## Filtres dynamiques
+
+Le fichier `filters/manifest.json` est embarqué dans l'extension et sert de
+source par défaut. L'extension tente ensuite de le rafraîchir toutes les 6
+heures (et via le bouton **Mettre à jour** du popup) depuis :
+
+```
+https://raw.githubusercontent.com/afrikteck/AIYBBloc/main/filters/manifest.json
+```
+
+Le manifeste est validé avant d'être appliqué ; en cas d'échec réseau ou de
+format invalide, les filtres précédents restent actifs et le popup affiche
+l'erreur.
+
+### Schéma du manifeste
+
+```jsonc
+{
+  "schema": 1,
+  "version": "2026.12.25.120000",
+  "updated": "2026-12-25",
+  "youtubeLabel": {
+    "articleIds": ["15447836"],
+    "excludeArticleIds": ["15569972"],
+    "phrases": ["Altered or synthetic content", "..."]
+  },
+  "channels": [
+    { "id": "UC...", "handle": "@exemple", "name": "Exemple", "reason": "Label IA YouTube (10/10 vidéos récentes)", "added": "2026-12-25" }
+  ],
+  "allow": { "channels": [] },
+  "keywords": {
+    "title": [{ "pattern": "regex", "flags": "iu", "weight": 0.9, "reason": "..." }],
+    "channelName": [{ "pattern": "regex", "weight": 0.85, "reason": "..." }]
+  }
+}
+```
+
+- `channels` accepte un identifiant `UC…`, un handle `@…` et/ou un nom.
+- `allow.channels` a priorité absolue : une chaîne autorisée n'est jamais
+  filtrée, même avec un label IA.
+- Les poids des mots-clés sont combinés (`1 - Π(1 - poids)`) et comparés au
+  seuil choisi dans le popup (0,6 strict / 0,8 standard / 0,95 prudent).
+
+### Mettre à jour les filtres avec de vraies données YouTube
+
+Les outils de `tools/` interrogent YouTube directement (InnerTube + pages
+publiques). Les cookies sont **optionnels** et restent strictement locaux :
+
+```bash
+# 1. Découverte : recherches YouTube -> lecture du label officiel sur chaque vidéo
+python3 tools/discover.py --limit 20 --workers 4 \
+  --out tools/out/candidates.json --write-manifest filters/manifest.json
+
+# 2. Vérification : dernières vidéos de chaque chaîne et ratio de label réel
+python3 tools/verify_channels.py --source candidates --min-search-labeled 1 \
+  --max-videos 8 --workers 4 --out tools/out/verify_candidates.json \
+  --write-manifest --prune
+
+# 3. Calibration : requêtes ambiguës (tutoriels, actualités IA, contenus non-IA)
+#    pour repérer les faux positifs des mots-clés et de la liste de chaînes
+python3 tools/calibrate.py --limit 10 --workers 4
+node tools/calibrate_eval.mjs
+```
+
+Options utiles :
+
+- `tools/yt_client.py "<url ou id>"` affiche le label et les métadonnées lues
+  pour une vidéo.
+- `tools/yt_client.py search "requête"` liste les résultats d'une recherche.
+- `--queries-file` (une requête par ligne) pour cibler des niches.
+- Les cookies, s'ils sont utilisés, sont lus depuis `$YT_COOKIES` ou
+  `~/.config/aiybbloc/cookies.txt` (format Netscape). Ils ne sont jamais
+  copiés dans le dépôt.
+
+Avant chaque commit :
+
+```bash
+python3 tools/check_repo.py
+node --test tests/rules.test.mjs
+```
+
+`tools/check_repo.py` refuse les cookies, jetons et chemins locaux sensibles.
+
+## Confidentialité
+
+- Aucune télémétrie, aucun serveur intermédiaire : l'extension parle
+  directement à `www.youtube.com` (comme un onglet YouTube) et à
+  `raw.githubusercontent.com` pour le manifeste.
+- Les caches (labels, chaînes apprises, statistiques, réglages) restent dans
+  `storage.local` du navigateur.
+- Les seuls cookies utilisés sont ceux de votre session YouTube, envoyés
+  uniquement à YouTube par le navigateur.
+- Les statistiques sont agrégées localement (vidéos masquées/affichées par
+  jour, 90 jours glissants) et le cache des labels est effaçable depuis le
+  popup.
+
+## Développement
+
+```
+manifest.json              manifeste source (commun Firefox/Chromium)
+filters/manifest.json      filtres dynamiques embarqués
+src/lib/rules.js           règles, scoring et lecture des réponses YouTube
+src/background.js          page d'arrière-plan : label InnerTube, cache, manifeste
+src/content.js             injection dans YouTube (cartes, watch, navigation SPA)
+src/content.css            styles injectés
+src/popup.*                interface du popup
+tools/yt_client.py         client InnerTube minimal (outils de développement)
+tools/discover.py          découverte de chaînes par recherches + label
+tools/verify_channels.py   vérification des chaînes sur leurs vidéos récentes
+tools/calibrate.py         échantillon de requêtes ambiguës pour la calibration
+tools/calibrate_eval.mjs   évaluation des faux positifs sur cet échantillon
+tools/build.py             génération des paquets Firefox et Chromium
+tools/check_repo.py        garde-fou anti-secrets avant commit
+tests/rules.test.mjs       tests unitaires (node --test)
+```
+
+Tests : Node.js 18+ suffit, aucune dépendance npm.
+
+```bash
+node --test tests/rules.test.mjs
+python3 tools/build.py
+python3 tools/check_repo.py
+```
+
+## Limites connues
+
+- Le label officiel n'est pas présent dans le HTML des tuiles : l'extension
+  interroge InnerTube en arrière-plan avec un cache de 7 jours. Un délai
+  d'une à quelques secondes est donc possible avant qu'une carte soit filtrée.
+- Les vidéos sans label IA officiel ne sont détectées que par les autres
+  signaux (chaînes vérifiées, chaînes apprises, mots-clés).
+- YouTube peut modifier ses réponses InnerTube ; le manifeste
+  `youtubeLabel` permet d'ajuster les identifiants d'article et les phrases
+  sans publier une nouvelle version de l'extension.
+- Le filtrage des publicités et des contenus non-vidéo (playlists, mixes)
+  n'est pas pris en charge.
+
+## Licence
+
+MIT — © 2026 AfriTeck. Voir `LICENSE`.

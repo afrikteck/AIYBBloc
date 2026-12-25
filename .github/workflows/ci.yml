@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tests des règles et du manifeste
+        run: node --test tests/rules.test.mjs
+      - name: Vérification anti-secrets
+        run: python3 tools/check_repo.py
+      - name: Validation du manifeste et des scripts Python
+        run: |
+          python3 -m py_compile tools/yt_client.py tools/discover.py tools/verify_channels.py tools/build.py tools/check_repo.py
+          python3 -c "import json; m=json.load(open('filters/manifest.json')); assert m['schema']==1 and m['version'] and isinstance(m['channels'], list); print('manifeste OK :', len(m['channels']), 'chaînes')"
+      - name: Construction des paquets Firefox et Chromium
+        run: python3 tools/build.py --out /tmp/aiyb-dist
