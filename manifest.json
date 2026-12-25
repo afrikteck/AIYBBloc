@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AIYBBloc — Filtre IA pour YouTube",
   "short_name": "AIYBBloc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Masque les contenus YouTube générés par IA, sans masquer les tutoriels, tests et actualités IA.",
   "icons": {
     "16": "icons/icon16.png",
@@ -10,14 +10,20 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "alarms"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://raw.githubusercontent.com/*"
   ],
   "background": {
     "service_worker": "src/background.js",
-    "scripts": ["src/lib/rules.js", "src/background.js"]
+    "scripts": [
+      "src/lib/rules.js",
+      "src/background.js"
+    ]
   },
   "action": {
     "default_title": "AIYBBloc",
@@ -30,16 +36,23 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["src/lib/rules.js", "src/content.js"],
-      "css": ["src/content.css"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/lib/rules.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_start"
     }
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "aiybbloc@afrikteck.com",
-      "strict_min_version": "128.0"
+      "id": "aiybbloc-public@afrikteck.com",
+      "strict_min_version": "140.0"
     }
   }
 }

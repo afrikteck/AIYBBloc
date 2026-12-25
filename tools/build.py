@@ -56,7 +56,7 @@ def main() -> int:
     bg["scripts"] = ["src/lib/rules.js", "src/background.js"]
     fx_manifest["background"] = bg
     gecko = fx_manifest.setdefault("browser_specific_settings", {}).setdefault("gecko", {})
-    gecko["strict_min_version"] = "128.0"
+    gecko["strict_min_version"] = "140.0"
     gecko.setdefault("data_collection_permissions", {"required": ["none"]})
     fx_dir = out / "firefox"
     copy_tree(fx_dir)
