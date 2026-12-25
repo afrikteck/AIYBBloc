@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "AIYBBloc — filtres dynamiques",
-  "version": "2026.12.25.131605",
+  "version": "2026.12.25.132341",
   "updated": "2026-12-25",
   "ttl_hours": 6,
   "youtubeLabel": {
@@ -18,7 +18,7 @@
     ]
   },
   "education": {
-    "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|masterclass(?:es)?|astuces?|tips?|tricks?|d[ée]butants?|beginners?|explained|explainers?|comprendre|explication[s]?|d[ée]cryptage|overview|walkthrough|d[ée]mo(?:nstration)?|unboxing|comparatifs?|comparisons?|choisir|news|actus|actualit[ée]s?|infos?|veille|nouveaut[ée]s?|updates?|mise[s]?\\s+[àa]\\s+jour|lancements?|launch(?:ed|es)?|releases?|annonces?|announcements?|d[ée]voile|unveil(?:s|ed)?|introducing|innovation[s]?|avanc[ée]es?|progr[èe]s|breakthroughs?|roadmaps?|tendances?|trends?|webinaires?|webinars?|keynotes?|conf[ée]rences?|mon[ée]tisation|monetization|freelance|marketing|seo|productivit[ée]|productivity|side\\s+hustle|startups?|entrepreneur(?:s|iat)?|recrutement|hiring|openai|anthropic|chatgpt|gemini|copilot|deepseek|mistral|first\\s+look|hands[- ]on|deep\\s+dive|breakdown|worth\\s+it|should\\s+you|beginner|i\\s+tested|we\\s+tested|behind\\s+the\\s+scenes|coulisses|making\\s+of|making\\s+(?:an?\\s+)?ai|r[ée]cap(?:itulatif)?|le\\s+point\\s+tech|tech\\s+news|veille\\s+tech|premier\\s+avis|test\\s+pro|reviews?)(?![a-zàâçéèêëîïôûùüÿœ])|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai|fonctionne|marche|d[ée]marrer|installer|configurer|transformer)|\\bj['’]ai\\s+(?:cr[ée][ée]|test[ée]|essay[ée]|enregistr[ée]|compos[ée]|produit)|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bma[îi]triser\\b|\\bdompter\\b|\\bc['’]est\\s+quoi\\b|\\bqu['’]est-ce\\s+que\\b|\\bwhy\\s+(?:ai|we|you|it)\\b|\\bhow\\s+(?:i|we|they|it|does|do)\\b|\\btest\\s+(?:de|du|des|d['’]|complet|comparatif|produit|outil|appli|gratuit|pro)\\b|\\btest[ée]e?s?\\b|\\bcours\\s+(?:de|d['’]|du|en|sur|gratuit|complet)\\b|\\ble[çc]on\\s+(?:de|sur|d['’]|compl[èe]te|gratuite)\\b|\\b(?:apprendre|learn(?:ing)?)\\s+(?:l['’]\\s*|la\\s+|le\\s+|les\\s+|à\\s+|a\\s+|ai\\b|ia\\b|chatgpt|midjourney|suno|to\\s+use|how\\s+to)|\\boutils?\\s+(?:d['’]\\s*|de\\s+|pour\\s+|ia\\b|ai\\b)|\\blogs?iciels?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bplateformes?\\s+(?:d['’]\\s*|de\\s+|ia\\b|ai\\b)|\\bapps?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bapplications?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\banalyse\\s+(?:compl[èe]te|d[ée]taill[ée]e|approfondie)\\b|\\binterview\\s+(?:de|du|d['’]|avec|exclusive|choc)\\b",
+    "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|masterclass(?:es)?|astuces?|tips?|tricks?|d[ée]butants?|beginners?|explained|explainers?|comprendre|explication[s]?|d[ée]cryptage|overview|walkthrough|d[ée]mo(?:nstration)?|unboxing|comparatifs?|comparisons?|choisir|news|actus|actualit[ée]s?|infos?|veille|nouveaut[ée]s?|updates?|mise[s]?\\s+[àa]\\s+jour|lancements?|launch(?:ed|es)?|releases?|annonces?|announcements?|d[ée]voile|unveil(?:s|ed)?|introducing|innovation[s]?|avanc[ée]es?|progr[èe]s|breakthroughs?|roadmaps?|tendances?|trends?|webinaires?|webinars?|keynotes?|conf[ée]rences?|mon[ée]tisation|monetization|freelance|marketing|seo|productivit[ée]|productivity|side\\s+hustle|startups?|entrepreneur(?:s|iat)?|recrutement|hiring|openai|anthropic|chatgpt|gemini|copilot|deepseek|mistral|first\\s+look|hands[- ]on|deep\\s+dive|breakdown|worth\\s+it|should\\s+you|beginner|i\\s+tested|we\\s+tested|behind\\s+the\\s+scenes|coulisses|making\\s+of|making\\s+(?:an?\\s+)?ai|r[ée]cap(?:itulatif)?|le\\s+point\\s+tech|tech\\s+news|veille\\s+tech|premier\\s+avis|test\\s+pro|reviews?)(?![a-zàâçéèêëîïôûùüÿœ])|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai|fonctionne|marche|d[ée]marrer|installer|configurer|transformer)|\\bj['’]ai\\s+(?:cr[ée][ée]|test[ée]|essay[ée]|enregistr[ée]|compos[ée]|produit)|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bma[îi]triser\\b|\\bdompter\\b|\\bc['’]est\\s+quoi\\b|\\bqu['’]est-ce\\s+que\\b|\\bwhy\\s+(?:ai|we|you|it)\\b|\\bhow\\s+(?:i|we|they|it|does|do)\\b|\\btest\\s+(?:de|du|des|d['’]|complet|comparatif|produit|outil|appli|gratuit|pro)\\b|\\btest[ée]e?s?\\b|\\bcours\\s+(?:de|d['’]|du|en|sur|gratuit|complet)\\b|\\ble[çc]on\\s+(?:de|sur|d['’]|compl[èe]te|gratuite)\\b|\\b(?:apprendre|learn(?:ing)?)\\s+(?:l['’]\\s*|la\\s+|le\\s+|les\\s+|à\\s+|a\\s+|ai\\b|ia\\b|chatgpt|midjourney|suno|to\\s+use|how\\s+to)|\\boutils?\\s+(?:d['’]\\s*|de\\s+|pour\\s+|ia\\b|ai\\b)|\\blogs?iciels?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bplateformes?\\s+(?:d['’]\\s*|de\\s+|ia\\b|ai\\b)|\\bapps?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bapplications?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\banalyse\\s+(?:compl[èe]te|d[ée]taill[ée]e|approfondie)\\b|\\binterview\\s+(?:de|du|d['’]|avec|exclusive|choc)\\b|\\b(?:workflows?|prompts?|[ée]tape[s]?\\s+par\\s+[ée]tape|step[- ]by[- ]step|enqu[êe]tes?)\\b",
     "channelExclude": "\\b(?:tutorials?|tutoriels?|tutos?|formations?|academy|acad[ée]mie|school|[ée]cole|universit[ée]|institut|news|actus|actualit[ée]s?|tips?|astuces?|reviews?|automation|podcast|business|learn(?:ing)?|education|[ée]ducation)(?![a-zàâçéèêëîïôûùüÿœ])",
     "channels": [
       {
@@ -638,7 +638,7 @@
         "reason": "mention explicite « made/generated with AI »"
       },
       {
-        "pattern": "\\b(?:ai|a\\.i\\.)[\\s_-]+(?:generated|created|composed|written|voiced|synthesized|music|songs?|covers?|art|films?|movies?|stor(?:y|ies)|voice|vocals?|lyrics|videos?|animations?|slop|dance|anthem|beats?|tracks?|albums?|artists?|singers?|remix|playlists?|asmr|documentar(?:y|ies)|facts?|trailers?|shorts?)\\b",
+        "pattern": "\\b(?:ai|a\\.i\\.)[\\s_-]+(?:generated|created|composed|written|voiced|synthesized|music|songs?|covers?|art|films?|movies?|stor(?:y|ies)|voice|vocals?|lyrics|videos?|animations?|slop|dance|anthem|beats?|tracks?|albums?|artists?|singers?|remix|playlists?|asmr|documentar(?:y|ies)|facts?|trailers?|shorts?|anime|drawings?|illustrations?|comics?|manga|paintings?|portraits?)\\b",
         "weight": 0.9,
         "reason": "« AI » associé à un contenu"
       },
@@ -648,7 +648,7 @@
         "reason": "mention explicite « généré par IA »"
       },
       {
-        "pattern": "\\b(?:ia|intelligence artificielle)[\\s_-]+(?:g[ée]n[ée]r[ée]e?|musique|chansons?|voix|films?|histoires?|art|clips?|covers?|animations?|documentaires?)(?![a-zàâçéèêëîïôûùüÿœ])",
+        "pattern": "\\b(?:ia|intelligence artificielle)[\\s_-]+(?:g[ée]n[ée]r[ée]e?|musique|chansons?|voix|films?|histoires?|art|clips?|covers?|animations?|documentaires?|dessins?|illustrations?|bd|bandes?\\s+dessin[ée]es?|peintures?|anime|manga|portraits?|personnages?)(?![a-zàâçéèêëîïôûùüÿœ])",
         "weight": 0.9,
         "reason": "« IA » associé à un contenu"
       },
@@ -656,6 +656,11 @@
         "pattern": "#(?:ai|ia)(?:art|music|musique|cover|song|film|generated|g[ée]n[ée]r[ée]|video|videos|content|slop)(?![a-zàâçéèêëîïôûùüÿœ])",
         "weight": 0.92,
         "reason": "hashtag IA explicite"
+      },
+      {
+        "pattern": "\\b(?:films?|documentaires?|dessins?|illustrations?|animes?|mangas?|contes?|histoires?|chansons?|musiques?|clips?|voix|images?|vid[ée]os?|s[ée]ries?|courts?[- ]m[ée]trages?|peintures?|portraits?|personnages?)\\s+(?:[a-zà-ÿ]{2,}[- ]?){0,2}(?:ia|a\\.i\\.|intelligence artificielle)(?![a-zàâçéèêëîïôûùüÿœ])",
+        "weight": 0.88,
+        "reason": "contenu (film, documentaire, dessin…) associé à IA"
       }
     ],
     "channelName": [

@@ -93,7 +93,13 @@ test('mots-clés de titre : vrais positifs et faux positifs', () => {
     'Top AI Songs 2027',
     'Ma chanson créée par IA',
     'Best of Suno AI tracks',
-    'Une histoire #aiart'
+    'Une histoire #aiart',
+    'Film fantastique IA — Le Royaume oublié',
+    'Documentaire animalier généré par IA',
+    'Dessin IA : portrait de village',
+    'AI documentary: the hidden city',
+    'AI drawing timelapse',
+    'AI anime episode 1'
   ];
   for (const title of blocked) {
     const r = AIYB.evaluateItem({ videoId: 'aaaaaaaaaaa', title, channelId: 'UCx' }, ctx);
@@ -112,6 +118,11 @@ test('mots-clés de titre : vrais positifs et faux positifs', () => {
     'Actus IA : encore une semaine complète de nouveautés',
     'Comment j’ai gagné avec la musique générée par IA',
     'Suno v6 + Seedance 2.5 is NUTS at Making AI Music Videos',
+    'Dessin IA : tutoriel pour débutants',
+    'AI drawing tutorial for beginners',
+    'Documentaire IA : décryptage d’un film généré par IA',
+    'Film sur l’IA : les enjeux',
+    'Documentaire sur l’intelligence artificielle',
     'Histoire de France : la Révolution',
     'ASMR pluie et orage'
   ];
