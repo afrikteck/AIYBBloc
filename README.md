@@ -1,12 +1,40 @@
 # AIYBBloc — Filtre IA pour YouTube
 
-Extension de navigateur (Firefox et Chromium) qui masque ou atténue les
-contenus YouTube **générés ou modifiés par IA** (musiques, films, histoires,
-voix, images, ASMR synthétiques…). Elle ne masque **pas** les vidéos pour
-apprendre à utiliser l'IA, les tutoriels, les tests d'outils, ni les actualités
-et innovations sur l'IA : ce sont des contenus utiles, pas du contenu
-synthétique. Tout fonctionne localement dans votre navigateur, sans compte tiers
-ni service externe.
+Extension de navigateur (Firefox et Chromium) qui retire de YouTube les
+contenus **générés ou modifiés par IA** (musiques, faux documentaires, films,
+histoires, voix, images, ASMR synthétiques…). Elle ne masque **pas** les vidéos
+pour apprendre à utiliser l'IA : tutoriels, guides, formations, tests d'outils,
+actualités, innovations et avancées sur l'IA restent visibles, car ce sont des
+contenus utiles et non du contenu synthétique. Tout fonctionne localement dans
+votre navigateur, sans compte tiers ni service externe.
+
+## Captures d'écran
+
+![Avant / Après AIYBBloc](docs/screenshots/01-avant-apres.png)
+
+![Interface YouTube naturelle sans les faux contenus IA](docs/screenshots/02-youtube-propre.png)
+
+![Popup de réglages AIYBBloc](docs/screenshots/03-popup-controle.png)
+
+![Tutoriels et actualités IA préservés](docs/screenshots/04-tutoriels-preserves.png)
+
+## Pourquoi AIYBBloc ?
+
+- **Cible le faux contenu, pas l'IA utile** : faux documentaires animaliers,
+  reconstructions historiques IA, films et drames générés, musiques
+  synthétiques, voix clonées, dessins et images artificielles sont retirés ;
+  les tutoriels et actualités IA restent visibles.
+- **Interface totalement invisible** : aucune popup, aucun bandeau, aucun
+  badge, aucune ligne « filtrée » dans YouTube. Les cartes concernées sont
+  simplement retirées et la page garde son aspect naturel.
+- **Détection multi-signaux** : label officiel YouTube, liste de chaînes
+  vérifiées, mots-clés pondérés et chaînes apprises automatiquement.
+- **Filtres dynamiques** : les listes de chaînes et les règles sont mises à
+  jour depuis GitHub sans réinstaller l'extension.
+- **Respect de la vie privée** : aucune télémétrie, aucune donnée collectée,
+  aucun serveur tiers ; tout reste dans le stockage local du navigateur.
+- **Open source** : licence MIT, code lisible et outils de vérification des
+  chaînes inclus dans le dépôt.
 
 ## Ce que fait l'extension
 
@@ -21,8 +49,8 @@ AIYBBloc combine quatre signaux, du plus fiable au plus indicatif :
 2. **Liste de chaînes vérifiées** — chaînes dont plusieurs vidéos récentes
    portent réellement le label officiel (voir `filters/manifest.json`).
 3. **Mots-clés pondérés** — règles sur le titre et le nom de chaîne
-   (« généré par IA », « AI music », outils de génération, hashtags…), avec un
-   score combiné et un seuil de sensibilité.
+   (« généré par IA », « AI music », « film/documentaire/dessin IA », hashtags…),
+   avec un score combiné et un seuil de sensibilité.
 4. **Chaînes apprises** — dès que deux vidéos d'une même chaîne sont vues avec
    le label IA, ses autres vidéos sont filtrées localement.
 
