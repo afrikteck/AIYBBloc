@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "AIYBBloc — filtres dynamiques",
-  "version": "2026.12.25.132341",
+  "version": "2026.12.25.133559",
   "updated": "2026-12-25",
   "ttl_hours": 6,
   "youtubeLabel": {
@@ -22,6 +22,13 @@
     "channelExclude": "\\b(?:tutorials?|tutoriels?|tutos?|formations?|academy|acad[ée]mie|school|[ée]cole|universit[ée]|institut|news|actus|actualit[ée]s?|tips?|astuces?|reviews?|automation|podcast|business|learn(?:ing)?|education|[ée]ducation)(?![a-zàâçéèêëîïôûùüÿœ])",
     "channels": [
       {
+        "id": "UCGu8n4i-O3qMhvwvIoaNb8w",
+        "handle": "@acc%c3%a9l%c3%a9rateurdigital",
+        "name": "Accélérer dans le Digital",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
         "id": "UCu1zTdgFN9XRUo_pNE-E5OQ",
         "handle": "@africaamaze",
         "name": "Africa Amaze",
@@ -36,6 +43,13 @@
         "added": "2026-12-25"
       },
       {
+        "id": "UCiMf8agDYjmswSw73B7GyMQ",
+        "handle": "@aipayyou",
+        "name": "Ai pay you",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
         "id": "UCE0sDgRCLFWrEuc6TIiGsng",
         "handle": "@alerteia",
         "name": "Alerte IA",
@@ -46,6 +60,13 @@
         "id": "UCSv6yFaQNXsREPp8wTErxrQ",
         "handle": "@allinoneideaexchange",
         "name": "ALL In One Idea Exchange",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCClbBLpq9Cnjvj8N3Mad02w",
+        "handle": "@atomvisual",
+        "name": "ATOM",
         "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
         "added": "2026-12-25"
       },
@@ -92,9 +113,23 @@
         "added": "2026-12-25"
       },
       {
+        "id": "UCYdEAbC7JrC8fBt8OoDwoJQ",
+        "handle": "@joaquinbarberaaledo",
+        "name": "Joaquín Barberá - Inteligencia Artificial",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
         "id": "UCG0sRL6J1x62Y-FQTrJmP1w",
         "handle": "@noisygroup",
         "name": "JOEY",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCGpsgNbzdF7BECCVbB1COHw",
+        "handle": "@juliangoldieseo",
+        "name": "Julian Goldie SEO",
         "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
         "added": "2026-12-25"
       },
@@ -113,9 +148,23 @@
         "added": "2026-12-25"
       },
       {
+        "id": "UCnAYsCu6HqRyKcFj-HMoLag",
+        "handle": "@creaitiveideas",
+        "name": "Nikolay Nikolov",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
         "id": "UCldnLLYMXEISsAtGEV7UPzQ",
         "handle": "@sanji_chien",
         "name": "Sanji Nai-Chien",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UC-iPHse_xqeaGMGi09ftsOQ",
+        "handle": "@sarah-ladigitaleaventure",
+        "name": "Sarah La Digitale Aventure",
         "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
         "added": "2026-12-25"
       },
@@ -144,80 +193,94 @@
   },
   "channels": [
     {
-      "id": "UCT-AyqKMevOEE7Vmtnu7Vgg",
-      "handle": "@iavisiondrama12",
-      "name": "IA Vision Drama",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UCTEtS4XaJE1jwnGJusTz_vg",
       "handle": "@acousticpulse_02",
       "name": "Acoustic Pulse",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC1zN9CuQyYTf6BD78CcJ5vg",
       "handle": "@afrosoundlab-d6x6c",
       "name": "Afro Sound Lab",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCW4LX1ipljBlPJl7sqoq-Nw",
       "handle": "@afrosonicwave",
       "name": "Afrosonic Wave",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC4XKacQFZUAFL5qChUj1r3w",
+      "handle": "@canon.afters",
+      "name": "AfterCanon",
+      "reason": "Label IA YouTube (2/2 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCm7j73TXXx3fWHaPiDJUnZQ",
       "handle": "@aiasmrrealms",
       "name": "AI ASMR Realms",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCJ8KjNJsg67Av7iKBSW4qkg",
       "handle": "@ai_music_atlas",
       "name": "AI Music Atlas",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCQq1I8KoTkjEfh_49-QirrA",
       "handle": "@ai_storytelling_bysunshine",
       "name": "AI STORIES BY SUNSHINE",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC2do8rltlVPh_vuTA5Nf-9w",
       "handle": "@aigamgak",
       "name": "AI 감각놀이터",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCI8iJhE_xIP3okyOL0La_vA",
       "handle": "@aisheva",
       "name": "AIMusic house",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCmPUIbo50dBx9Zw6H1XwprA",
       "handle": "@aiquetunesmusic",
       "name": "Aique Tunes Music",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCyDpUoFK6jvDXvOyfR5KnWQ",
       "handle": "@ajidramahouse",
       "name": "AJI DRAMA HOUSE",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCbvY4xVzsr0oVEp4AJcLX3w",
+      "handle": "@alvorisproduction",
+      "name": "Alvoris Production",
+      "reason": "Label IA YouTube (2/2 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC7Uy-AbQQ_G-kG59o-yrlDQ",
+      "handle": "@animauxsauvages2",
+      "name": "Animaux Sauvages",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -231,119 +294,147 @@
       "id": "UCpm5YvoPAO9cBVHW6-xZozQ",
       "handle": "@asmr-sleep-ai-n4k",
       "name": "ASMR-SLEEP-AI",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCL50hdtaODrsZrkBHkDVceQ",
       "handle": "@audiovibedj",
       "name": "Audio Vibe DJ",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCINiuocusMNm66kRpNN3kMg",
       "handle": "@butterbloom01",
       "name": "ButterBloom",
-      "reason": "Label IA YouTube (5/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC09OjGkeQzJqo9TePo6xMWw",
       "handle": "@charlesaiart",
       "name": "Charles AI Art",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC_JYDQUgntYmDuVwqyfJRjQ",
+      "handle": "@christophemartinolli",
+      "name": "Christophe Martinolli Films",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCjtNvSRkGYw2n_fITp5ZUzQ",
       "handle": "@cinedreamstoriess",
       "name": "CineDream Stories",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCClZiNLIqCqMAiLDLETO6Zw",
       "handle": "@craftcozyroom",
       "name": "CraftCozy Room",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCrHvF5a9bmXlRCToROQq7eA",
       "handle": "@cr%c3%a9asonia",
       "name": "CréaSon IA",
-      "reason": "Label IA YouTube (6/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCGt6xJN1GUNseRIeQcmjGmw",
       "handle": "@dammiestoryhaven",
       "name": "Dammie Story Haven",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC3FQ2LlsFt-XMwK2blV4Y3g",
       "handle": "@effect228musiclab",
       "name": "Effect 228 Music Lab",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC43FCgH7pscdJ9ZISj1eccw",
       "handle": "@fantasyallureai",
       "name": "Fantasy Allure AI",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCVQI833bkoXdG9-LOZjDPuA",
       "handle": "@farvi_creates",
       "name": "Farvi Creates",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCSYPqPpLDttonqpRu620FjA",
+      "handle": "@faunebrute360",
+      "name": "Faune Brute",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCMbSQJd_jezHkxr72EfzFow",
       "handle": "@filmsfromnowhere",
       "name": "FILMS FROM NOWHERE",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UC9wbpdcqLHZd7OTNxhbvjyA",
+      "handle": "@juniordiouf-v8o",
+      "name": "FILMS INSPIRANTS",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCDDVnAUJjVG5bZHA4gCnKGA",
       "handle": "@fruitfulaii",
       "name": "fruitfulAi",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCF1ISwPjmw1rPjECn1pfUKg",
       "handle": "@genguai",
       "name": "Gengu AI",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCB5bSDtlebAiUMEsXgvKbFQ",
       "handle": "@goldencourtyardtv",
       "name": "Golden Courtyard TV",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCGftauFIdK0sJKVxqtNSbkQ",
+      "handle": "@grimripagaming",
+      "name": "GrimRipa",
+      "reason": "Label IA YouTube (3/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC7-KEwXVjeWKL7Cpy23ehdg",
       "handle": "@heartbeats-o4b",
       "name": "Heartbeats & secrets Ai",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCD-nfm9SCJL4k7C34Dr7vKw",
       "handle": "@heartechoaimusic",
       "name": "HeartEcho AI Music",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -364,98 +455,133 @@
       "id": "UCn1hC2F5hyae0Mn31tGQHyg",
       "handle": "@history_dormant",
       "name": "History Dormant",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCkoKI2T_WmQNVWQFCbjFGJQ",
+      "handle": "@historyreconstructiontv",
+      "name": "History Reconstruction",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCT-AyqKMevOEE7Vmtnu7Vgg",
+      "handle": "@iavisiondrama12",
+      "name": "IA Vision Drama",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCxvWabMqFL0kQ27H3pGgz5w",
       "handle": "@karmaaifilms",
       "name": "Karma ai films",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCMZ8aE1-4iNX2NGyhfkcj7Q",
       "handle": "@iazick",
       "name": "l'Ia-zick",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCi_rJN_R0ReoouLaN0Gw7Rg",
       "handle": "@leshistoiresdealia",
       "name": "Les Histoires de Alia",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC6TeMc3vwwY_SmlXI8vzKFg",
       "handle": "@leshistoiresda%c3%afcha",
       "name": "Les histoires d’aïcha",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC1MatseEasmuMvl6NqtObPA",
       "handle": "@leshistoiresincroyables-l5y",
       "name": "Les histoires incroyables de Mel et Roméo",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCYxa0pwXh0Gykjs0LrNgLew",
+      "handle": "@ligniqueai",
+      "name": "Lignique AI | Consistent Comics, & Visual Stories",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCSP_6fKbRn-3Y-pLBXXwOGA",
       "handle": "@kurisamiasmr",
       "name": "Liliya-Damirovna ASMR",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCpinW7ZtzS1BfJurYcUPdlQ",
       "handle": "@lenversstories",
       "name": "L’ENVERS STORIES",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCAcoda6jlC-xpxGhwW7yFZw",
+      "handle": "@matt_reconstructs_history",
+      "name": "Matt Reconstructs History",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCHVWOAZ2cwW2KJPMlCL2r-A",
+      "handle": "@mavicineai",
+      "name": "Mavi CineAI",
+      "reason": "Label IA YouTube (4/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCXDJro9UJ_TcfTaa9nLUpxg",
       "handle": "@aimusicdiscoverer",
       "name": "Melodyana",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCDXTVfxjleX32SWTYg0oqZA",
       "handle": "@monsieurseby",
       "name": "Monsieur Seby",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC5ru5jp4j-w7yxm_DZmy4Zg",
       "handle": "@musiqpromos",
       "name": "Musiq Promos",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCcLB3F7VdnnOy3p2C86zXTw",
       "handle": "@%e1%80%99%e1%80%bc%e1%80%94%e1%80%ba%e1%80%99%e1%80%acai%e1%80%9e%e1%80%ae%e1%80%81%e1%80%bb%e1%80%84%e1%80%ba%e1%80%b8%e1%80%99%e1%80%bb%e1%80%ac%e1%80%b8",
       "name": "Myanmar AI Cover Songs",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UClhi0i7HtHNlfvp6pSqI99w",
       "handle": "@nao_music_b",
       "name": "Nao Music",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCS_gThFRoaFUUQ5l1K8TIIw",
       "handle": "@nexusglobalfilms",
       "name": "Nexus Global Entertainment",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -469,35 +595,42 @@
       "id": "UCSw6ioYa5xF7xlSgHjc2Smg",
       "handle": "@novdrama-tv",
       "name": "Nov Drama",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCfA6eTg6qEaiP1odiY_m34w",
       "handle": "@patrickassale",
       "name": "Patrick Assalé",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCaFvdK9wInIBKaMEffezz8A",
       "handle": "@rapgameia",
       "name": "Rap Game IA",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCZE2U1ZSjLiA216qM26P4bg",
+      "handle": "@romantiquesc%c3%a8nes-fr",
+      "name": "Romantique Scènes",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCOsf3vEnKoGtX88lhX6mcig",
       "handle": "@silenteuphoria",
       "name": "Silent Euphoria",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC_88WzHNwMSZJU75yQTXKfg",
       "handle": "@silknoiseasmr",
       "name": "Silk Noise ASMR",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -511,7 +644,7 @@
       "id": "UCqgLd5iEi7hTBjy7L3EOWug",
       "handle": "@skylight215",
       "name": "SkyLight",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -525,105 +658,119 @@
       "id": "UCCchXgzkM1cyHvgquSqi-lA",
       "handle": "@surreverb",
       "name": "Surreverb",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCugg551hiW5FluZNZWlRZYw",
       "handle": "@sweettheater-m5b",
       "name": "Sweet Theater",
-      "reason": "Label IA YouTube (6/8 vidéos récentes)",
+      "reason": "Label IA YouTube (4/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCTD8IAclmrXqy7CPHJDfZ9g",
       "handle": "@tcai987",
       "name": "TCAI 987",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCwQjQ4WrqXQcVUe2HNpd9Mg",
       "handle": "@teermovi",
       "name": "Teer",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UC_nj6WzkSi5qp_goeazd8vg",
       "handle": "@thefinalframe-j2e",
       "name": "THE FINAL FRAME",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCGBqkakG1XpPyrY1deesPBw",
       "handle": "@theflofactory",
       "name": "The Flo Factory",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCpizx5k3N-KfXV0Eihm0-NQ",
       "handle": "@aivelvetromance",
       "name": "Velvet Romance",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCsRrK1EcNaFfqZaKCvd7KNA",
       "handle": "@vibedynastyrecords",
       "name": "Vibe Dynasty Records",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCqM1J6bXg5sqPZMZsmvxNWg",
       "handle": "@vihannah-aiart",
       "name": "Vihannah",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCrAfD6EC9JrviNXngev57Bw",
       "handle": "@vvipmusicworld",
       "name": "VVIP Music World",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCLp2cR0NxY60YM5FwabfgnQ",
       "handle": "@vibevaultmusic",
       "name": "VVM Lofi",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCPXLNTiRf_YOxM5-OB73CnA",
       "handle": "@woomproduct",
       "name": "Woom Product",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCVN2UlL0_zfh8MNAD-tSjLA",
       "handle": "@worldmusicempier",
       "name": "World Music Empire",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCXgYsaO70gBNGcmpGKnln1Q",
+      "handle": "@worldsbeforeusofficial",
+      "name": "Worlds Before Us",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCbf0Ncx1U752KNhaHhCSiOQ",
       "handle": "@zenaya2025",
       "name": "Zenaya",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
       "id": "UCDd_M_WwaciWUpt3wFVSrHw",
       "handle": "@%c3%89chosdafrique-c1s",
       "name": "Échos d’Afrique",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
+      "reason": "Label IA YouTube (6/6 vidéos récentes)",
+      "added": "2026-12-25"
+    },
+    {
+      "id": "UCqg7kq44dNGqkfW7yRSjY_w",
+      "handle": "@enemymind1",
+      "name": "​ENEMY MIND",
+      "reason": "Label IA YouTube (5/6 vidéos récentes)",
       "added": "2026-12-25"
     }
   ],
