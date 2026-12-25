@@ -4,6 +4,20 @@
   display: none !important;
 }
 
+/* Carte filtrée : simple ligne de titre, discrète et compacte. */
+.aiyb-collapsed-title {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 2px 8px;
+  padding: 0 8px 0 6px;
+  font: 400 12px/1.4 "Roboto", Arial, sans-serif;
+  color: #8f8f8f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 2px solid rgba(198, 40, 40, 0.45);
+}
+
 .aiyb-dim > :not(.aiyb-dimbadge) {
   opacity: 0.3 !important;
   filter: grayscale(1) blur(0.6px);
@@ -145,6 +159,38 @@
   padding: 10px 14px;
   margin: 0 0 12px 0;
   width: 100%;
+}
+
+.aiyb-banner.aiyb-banner-compact {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  max-width: 100%;
+  padding: 3px 8px 3px 6px;
+  margin: 0 0 6px 0;
+  background: transparent;
+  border: none;
+  border-left: 3px solid rgba(198, 40, 40, 0.65);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #9a9a9a;
+}
+
+.aiyb-banner-compact .aiyb-tag {
+  min-width: 20px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+.aiyb-banner-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .aiyb-banner.aiyb-banner-floating {

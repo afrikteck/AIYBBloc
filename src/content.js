@@ -296,41 +296,16 @@
     };
   }
 
-  function renderGate(st, res) {
-    const gate = document.createElement('div');
-    gate.className = 'aiyb-gate';
-    const head = document.createElement('div');
-    head.className = 'aiyb-gate-head';
-    const tag = document.createElement('span');
-    tag.className = 'aiyb-tag';
-    tag.textContent = 'IA';
-    const title = document.createElement('span');
-    title.className = 'aiyb-gate-title';
-    title.textContent = 'Vidéo filtrée par AIYBBloc';
-    head.appendChild(tag);
-    head.appendChild(title);
-    gate.appendChild(head);
-    gate.appendChild(buildReasons(res.reasons));
-    const actions = document.createElement('div');
-    actions.className = 'aiyb-actions';
-    const attrs = channelAttrs(st);
-    actions.appendChild(makeButton('Afficher', 'show', { 'data-aiyb-vid': st.item.videoId }));
-    if (attrs['data-aiyb-keys']) actions.appendChild(makeButton('Ne plus filtrer cette chaîne', 'allow', attrs));
-    gate.appendChild(actions);
-    return gate;
-  }
-
-  function renderDimBar(st, res) {
-    const bar = document.createElement('div');
-    bar.className = 'aiyb-dimbadge';
-    const text = document.createElement('span');
-    text.className = 'aiyb-dimbadge-text';
-    text.textContent = res.reasons.length ? res.reasons[0].label : 'Filtré par AIYBBloc';
-    bar.appendChild(text);
-    bar.appendChild(makeButton('Afficher', 'show', { 'data-aiyb-vid': st.item.videoId }));
-    const attrs = channelAttrs(st);
-    if (attrs['data-aiyb-keys']) bar.appendChild(makeButton('Chaîne OK', 'allow', attrs));
-    return bar;
+  function renderTitleOnly(st, res) {
+    // Contenu filtré retiré de l'interface : on ne garde qu'une ligne
+    // compacte avec le titre, sans encart ni boutons, pour ne pas encombrer.
+    const line = document.createElement('div');
+    line.className = 'aiyb-collapsed-title';
+    line.textContent = st.item.title || 'Titre indisponible';
+    if (res && res.reasons && res.reasons.length) {
+      line.title = res.reasons.map((r) => r.label).join(' · ');
+    }
+    return line;
   }
 
   function renderBadge(st, res) {
@@ -350,6 +325,7 @@
       blocked ? 'b' : 'n',
       settings.mode,
       settings.enabled ? '1' : '0',
+      st.item.title || '',
       res.reasons.map((r) => r.source + '|' + r.label).join(';')
     ].join('#');
     if (st.sig === sig) return false;
@@ -368,11 +344,9 @@
       el.appendChild(st.badge);
     } else if (settings.mode === 'dim') {
       el.classList.add('aiyb-dim');
-      st.dimBar = renderDimBar(st, res);
-      el.appendChild(st.dimBar);
     } else {
       el.classList.add('aiyb-hidden');
-      st.gate = renderGate(st, res);
+      st.gate = renderTitleOnly(st, res);
       el.insertAdjacentElement('afterend', st.gate);
     }
     return true;
@@ -526,26 +500,22 @@
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'aiyb-watch-banner';
-      banner.className = 'aiyb-banner';
     }
+    banner.className = 'aiyb-banner aiyb-banner-compact';
     banner.textContent = '';
-    const head = document.createElement('div');
-    head.className = 'aiyb-banner-head';
+    if (res && res.reasons && res.reasons.length) {
+      banner.title = res.reasons.map((r) => r.label).join(' · ');
+    } else {
+      banner.removeAttribute('title');
+    }
     const tag = document.createElement('span');
     tag.className = 'aiyb-tag';
     tag.textContent = 'IA';
-    const title = document.createElement('strong');
-    title.textContent = 'AIYBBloc — cette vidéo est signalée comme générée ou modifiée par IA';
-    head.appendChild(tag);
-    head.appendChild(title);
-    banner.appendChild(head);
-    banner.appendChild(buildReasons(res.reasons));
-    const actions = document.createElement('div');
-    actions.className = 'aiyb-actions';
-    actions.appendChild(makeButton('Voir quand même', 'show', { 'data-aiyb-vid': item.videoId }));
-    const attrs = channelAttrs({ item });
-    if (attrs['data-aiyb-keys']) actions.appendChild(makeButton('Ne plus filtrer cette chaîne', 'allow', attrs));
-    banner.appendChild(actions);
+    const title = document.createElement('span');
+    title.className = 'aiyb-banner-title';
+    title.textContent = item.title || 'Vidéo signalée comme générée ou modifiée par IA';
+    banner.appendChild(tag);
+    banner.appendChild(title);
 
     const anchor = document.querySelector('ytd-watch-metadata');
     if (anchor && anchor.parentElement) {

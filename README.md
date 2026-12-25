@@ -42,20 +42,21 @@ blocage manuel de chaîne reste prioritaire. Les contenus générés ordinaires
 (musique, films, histoires, ASMR IA…) ne correspondent pas à ces motifs et
 restent filtrés normalement.
 
-Vous gardez la main : bouton **Afficher** sur chaque carte filtrée,
-**Ne plus filtrer cette chaîne**, et réglages complets dans le popup
-(activation, mode d'action, sensibilité, signaux, bandeau page vidéo).
+Les réglages sont dans le popup (activation, mode d'action, sensibilité,
+signaux, bandeau page vidéo).
 
 ### Modes d'action
 
-- **Masquer la carte** : remplacée par un encart discret avec les raisons du
-  filtrage et les boutons d'action.
-- **Atténuer la carte** : carte grisée et désaturée, avec les mêmes boutons.
+- **Masquer (titre seul)** : la carte est retirée de l'interface et remplacée
+  par une simple ligne compacte contenant uniquement le titre de la vidéo,
+  sans encart ni boutons.
+- **Atténuer la carte** : carte grisée et désaturée, sans encart
+  supplémentaire.
 - **Badge seulement** : la carte reste lisible, un petit badge « IA » signale
   le filtrage.
 
-Sur une page de lecture, un bandeau rappelle que la vidéo est signalée, avec
-« Voir quand même » et « Ne plus filtrer cette chaîne ».
+Sur une page de lecture, un bandeau compact d'une ligne rappelle que la vidéo
+est signalée.
 
 ## Installation
 
