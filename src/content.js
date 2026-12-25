@@ -79,6 +79,28 @@
     });
   }
 
+  let lastPageCount = -1;
+
+  function currentHiddenCount() {
+    let n = 0;
+    const seen = new Set();
+    for (const set of cardsByVid.values()) {
+      for (const el of set) {
+        if (!el.isConnected || seen.has(el)) continue;
+        seen.add(el);
+        if (el.classList.contains('aiyb-hidden')) n++;
+      }
+    }
+    return n;
+  }
+
+  function reportPageCount() {
+    const count = currentHiddenCount();
+    if (count === lastPageCount) return;
+    lastPageCount = count;
+    sendMessage({ type: 'pageCount', count });
+  }
+
   function queueStat(field, amount) {
     statsQueue[field] = (statsQueue[field] || 0) + (amount || 1);
     if (statsTimer) return;
@@ -484,11 +506,13 @@
         }
       }
       removeWatchBanner();
+      reportPageCount();
       return;
     }
     const cards = collectCards();
     for (const el of cards) processCard(el);
     updateWatchPage();
+    reportPageCount();
   }
 
   function scheduleScan(delay) {
@@ -517,6 +541,7 @@
     if (location.href === lastHref) return;
     lastHref = location.href;
     watchRendered = { videoId: null, sig: '', counted: false };
+    lastPageCount = -1;
     scheduleScan(180);
   }
 

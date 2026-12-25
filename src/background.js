@@ -28,6 +28,51 @@ let compiledCache = { version: null, compiled: AIYB.EMPTY_FILTERS };
 const pendingLookups = new Map();
 let pumping = false;
 let storageChain = Promise.resolve();
+let badgeStyleReady = false;
+
+function actionApi() {
+  try {
+    if (globalThis.browser && globalThis.browser.action) return globalThis.browser.action;
+    if (typeof chrome !== 'undefined' && chrome.action) return chrome.action;
+  } catch (_) {
+    /* ignore */
+  }
+  return null;
+}
+
+function ensureBadgeStyle() {
+  const api = actionApi();
+  if (!api || badgeStyleReady) return;
+  badgeStyleReady = true;
+  try {
+    if (api.setBadgeBackgroundColor) api.setBadgeBackgroundColor({ color: '#c62828' });
+    if (api.setBadgeTextColor) api.setBadgeTextColor({ color: '#ffffff' });
+  } catch (_) {
+    /* ignore */
+  }
+}
+
+function updateBadge(tabId, count) {
+  const api = actionApi();
+  if (!api || typeof tabId !== 'number') return;
+  ensureBadgeStyle();
+  const n = Math.max(0, Math.floor(Number(count) || 0));
+  const text = n > 0 ? (n > 999 ? '999+' : String(n)) : '';
+  try {
+    api.setBadgeText({ tabId, text });
+    if (n > 0 && api.setBadgeBackgroundColor) api.setBadgeBackgroundColor({ tabId, color: '#c62828' });
+    const title = n > 0
+      ? 'AIYBBloc — ' + n + ' contenu' + (n > 1 ? 's' : '') + ' IA masqué' + (n > 1 ? 's' : '') + ' sur cette page'
+      : 'AIYBBloc — Filtre IA pour YouTube';
+    if (api.setTitle) api.setTitle({ tabId, title });
+  } catch (_) {
+    /* ignore */
+  }
+}
+
+function clearTabBadge(tabId) {
+  updateBadge(tabId, 0);
+}
 
 // Sérialise les lectures/écritures de storage.local : deux lookups simultanés
 // ne doivent pas s'écraser mutuellement dans les caches labels/appris.
@@ -460,8 +505,14 @@ async function handleMessage(msg) {
   }
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg.type !== 'string') return false;
+  if (msg.type === 'pageCount') {
+    const tabId = sender && sender.tab && sender.tab.id;
+    if (typeof tabId === 'number') updateBadge(tabId, msg.count);
+    try { sendResponse({ ok: true }); } catch (_) {}
+    return false;
+  }
   ready
     .then(() => handleMessage(msg))
     .then((res) => { try { sendResponse(res); } catch (_) {} })
@@ -469,7 +520,21 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   return true;
 });
 
+try {
+  if (chrome.tabs && chrome.tabs.onUpdated) {
+    chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+      if (changeInfo && (changeInfo.status === 'loading' || changeInfo.url)) clearTabBadge(tabId);
+    });
+  }
+  if (chrome.tabs && chrome.tabs.onRemoved) {
+    chrome.tabs.onRemoved.addListener((tabId) => clearTabBadge(tabId));
+  }
+} catch (_) {
+  /* ignore */
+}
+
 chrome.runtime.onInstalled.addListener(() => {
+  ensureBadgeStyle();
   ready.then(async () => {
     await ensureAlarms();
     await refreshFilters(false);
