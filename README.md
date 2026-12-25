@@ -281,4 +281,4 @@ python3 tools/check_repo.py
 
 ## Licence
 
-MIT — © 2026 AfriTeck. Voir `LICENSE`.
+MIT — © 2026 AfrikTeck. Voir `LICENSE`.
