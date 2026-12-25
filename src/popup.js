@@ -31,14 +31,12 @@
     if (!state || !state.ok) return;
     const s = state.settings || {};
     $('enabled').checked = s.enabled !== false;
-    $('mode').value = s.mode || 'hide';
     const th = String(s.threshold || 0.8);
     $('threshold').value = ['0.8', '0.6', '0.95'].includes(th) ? th : '0.8';
     $('useLabels').checked = s.useLabels !== false;
     $('useChannels').checked = s.useChannels !== false;
     $('useKeywords').checked = s.useKeywords !== false;
     $('useLearned').checked = s.useLearned !== false;
-    $('showWatchBanner').checked = s.showWatchBanner !== false;
 
     const meta = state.filtersMeta || {};
     const fs = state.filterStats || {};
@@ -77,9 +75,8 @@
 
   function bind() {
     $('enabled').addEventListener('change', (e) => save({ enabled: e.target.checked }));
-    $('mode').addEventListener('change', (e) => save({ mode: e.target.value }));
     $('threshold').addEventListener('change', (e) => save({ threshold: Number(e.target.value) }));
-    for (const id of ['useLabels', 'useChannels', 'useKeywords', 'useLearned', 'showWatchBanner']) {
+    for (const id of ['useLabels', 'useChannels', 'useKeywords', 'useLearned']) {
       $(id).addEventListener('change', (e) => save({ [id]: e.target.checked }));
     }
     $('refreshFilters').addEventListener('click', async () => {

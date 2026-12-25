@@ -259,6 +259,7 @@
 
   function removeCardDecor(st) {
     const el = st.el;
+    // Nettoyage d'éventuels anciens ajouts (version précédente).
     if (st.gate && st.gate.parentElement) st.gate.parentElement.removeChild(st.gate);
     if (st.badge && st.badge.parentElement) st.badge.parentElement.removeChild(st.badge);
     if (st.dimBar && st.dimBar.parentElement) st.dimBar.parentElement.removeChild(st.dimBar);
@@ -268,86 +269,24 @@
     st.dimBar = null;
   }
 
-  function makeButton(label, act, attrs) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'aiyb-btn aiyb-btn-' + act;
-    b.textContent = label;
-    b.setAttribute('data-aiyb-act', act);
-    if (attrs) for (const [k, v] of Object.entries(attrs)) b.setAttribute(k, v);
-    return b;
-  }
-
-  function buildReasons(reasons) {
-    const ul = document.createElement('ul');
-    ul.className = 'aiyb-reasons';
-    for (const r of reasons.slice(0, 3)) {
-      const li = document.createElement('li');
-      li.textContent = r.label;
-      ul.appendChild(li);
-    }
-    return ul;
-  }
-
-  function channelAttrs(st) {
-    return {
-      'data-aiyb-keys': AIYB.channelKeys(st.item, true).join(','),
-      'data-aiyb-vid': st.item.videoId
-    };
-  }
-
-  function renderTitleOnly(st, res) {
-    // Contenu filtré retiré de l'interface : on ne garde qu'une ligne
-    // compacte avec le titre, sans encart ni boutons, pour ne pas encombrer.
-    const line = document.createElement('div');
-    line.className = 'aiyb-collapsed-title';
-    line.textContent = st.item.title || 'Titre indisponible';
-    if (res && res.reasons && res.reasons.length) {
-      line.title = res.reasons.map((r) => r.label).join(' · ');
-    }
-    return line;
-  }
-
-  function renderBadge(st, res) {
-    const badge = document.createElement('div');
-    badge.className = 'aiyb-badge';
-    badge.title = res.reasons.map((r) => r.label).join(' · ');
-    badge.textContent = 'IA';
-    return badge;
-  }
-
   function applyVerdict(st, res) {
     const el = st.el;
     const settings = state.settings;
-    const blocked = res.blocked && !state.shown.has(st.item.videoId);
+    const blocked = res.blocked;
     const sig = [
       res.verdict,
       blocked ? 'b' : 'n',
-      settings.mode,
       settings.enabled ? '1' : '0',
-      st.item.title || '',
       res.reasons.map((r) => r.source + '|' + r.label).join(';')
     ].join('#');
     if (st.sig === sig) return false;
     st.sig = sig;
     st.res = res;
     removeCardDecor(st);
-    if (!settings.enabled || !res.blocked) {
-      el.classList.toggle('aiyb-shown', res.blocked && state.shown.has(st.item.videoId));
-      return true;
-    }
-    el.classList.toggle('aiyb-shown', !blocked);
-    if (!blocked) return true;
-    if (settings.mode === 'badge') {
-      el.classList.add('aiyb-has-badge');
-      st.badge = renderBadge(st, res);
-      el.appendChild(st.badge);
-    } else if (settings.mode === 'dim') {
-      el.classList.add('aiyb-dim');
-    } else {
+    if (settings.enabled && blocked) {
+      // Interface naturelle : la carte est simplement retirée, sans aucun
+      // encart, titre, badge, bouton ni autre trace visible de l'extension.
       el.classList.add('aiyb-hidden');
-      st.gate = renderTitleOnly(st, res);
-      el.insertAdjacentElement('afterend', st.gate);
     }
     return true;
   }
@@ -408,7 +347,7 @@
       userAllow: state.userAllow
     });
     const changed = applyVerdict(st, res);
-    if (changed && res.blocked && !state.shown.has(st.item.videoId) && !st.counted) {
+    if (changed && res.blocked && !st.counted) {
       st.counted = true;
       queueStat('hidden', 1);
     }
@@ -495,79 +434,27 @@
     return item;
   }
 
-  function renderWatchBanner(item, res) {
-    let banner = document.getElementById('aiyb-watch-banner');
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'aiyb-watch-banner';
-    }
-    banner.className = 'aiyb-banner aiyb-banner-compact';
-    banner.textContent = '';
-    if (res && res.reasons && res.reasons.length) {
-      banner.title = res.reasons.map((r) => r.label).join(' · ');
-    } else {
-      banner.removeAttribute('title');
-    }
-    const tag = document.createElement('span');
-    tag.className = 'aiyb-tag';
-    tag.textContent = 'IA';
-    const title = document.createElement('span');
-    title.className = 'aiyb-banner-title';
-    title.textContent = item.title || 'Vidéo signalée comme générée ou modifiée par IA';
-    banner.appendChild(tag);
-    banner.appendChild(title);
-
-    const anchor = document.querySelector('ytd-watch-metadata');
-    if (anchor && anchor.parentElement) {
-      banner.classList.remove('aiyb-banner-floating');
-      if (banner.previousElementSibling !== anchor && banner.parentElement !== anchor.parentElement) {
-        anchor.parentElement.insertBefore(banner, anchor);
-      }
-    } else if (!banner.isConnected) {
-      banner.classList.add('aiyb-banner-floating');
-      document.body.appendChild(banner);
-    }
-  }
-
   function removeWatchBanner() {
     const b = document.getElementById('aiyb-watch-banner');
     if (b && b.parentElement) b.parentElement.removeChild(b);
   }
 
   function updateWatchPage() {
-    if (!state.settings.enabled || !state.settings.showWatchBanner) {
-      removeWatchBanner();
+    // Aucun bandeau ni élément injecté sur la page de lecture : l'extension
+    // reste totalement discrète. On met simplement le label en cache.
+    removeWatchBanner();
+    if (!state.settings.enabled) {
       watchRendered = { videoId: null, sig: '' };
       return;
     }
     const videoId = currentWatchVideoId();
     if (!videoId) {
-      removeWatchBanner();
       watchRendered = { videoId: null, sig: '' };
       return;
     }
     const item = watchItem(videoId);
-    const res = AIYB.evaluateItem(item, {
-      settings: state.settings,
-      filters: state.filters,
-      labels: state.labels,
-      learned: state.learned,
-      userBlock: state.userBlock,
-      userAllow: state.userAllow
-    });
-    const show = res.blocked && !state.shown.has(videoId);
-    const sig = [videoId, show ? '1' : '0', res.reasons.map((r) => r.source + '|' + r.label).join(';')].join('#');
-    if (show) {
-      if (watchRendered.sig !== sig || !document.getElementById('aiyb-watch-banner')) {
-        renderWatchBanner(item, res);
-        watchRendered = { videoId, sig };
-      }
-      if (fieldNeeded(item) && state.settings.useLabels) queueLookup(item, true);
-    } else {
-      removeWatchBanner();
-      watchRendered = { videoId, sig };
-      if (fieldNeeded(item) && state.settings.useLabels) queueLookup(item, true);
-    }
+    if (fieldNeeded(item) && state.settings.useLabels) queueLookup(item, true);
+    watchRendered = { videoId, sig: '' };
   }
 
   /* ----------------------------- boucle ----------------------------- */
@@ -612,46 +499,6 @@
     }, typeof delay === 'number' ? delay : 160);
   }
 
-  function findCardsForVid(vid) {
-    const set = cardsByVid.get(vid);
-    if (!set) return [];
-    const out = [];
-    for (const el of set) {
-      if (el.isConnected) out.push(el);
-      else set.delete(el);
-    }
-    return out;
-  }
-
-  function onDocumentClick(ev) {
-    const target = ev.target && ev.target.closest ? ev.target.closest('[data-aiyb-act]') : null;
-    if (!target) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    const act = target.getAttribute('data-aiyb-act');
-    const vid = target.getAttribute('data-aiyb-vid') || '';
-    if (act === 'show' && vid) {
-      state.shown.add(vid);
-      saveShown();
-      queueStat('shown', 1);
-      for (const el of findCardsForVid(vid)) {
-        const st = cardState.get(el);
-        if (st) { st.sig = ''; processCard(el); }
-      }
-      if (currentWatchVideoId() === vid) {
-        removeWatchBanner();
-        watchRendered = { videoId: vid, sig: '' };
-      }
-      scheduleScan(30);
-    } else if (act === 'allow') {
-      const keys = (target.getAttribute('data-aiyb-keys') || '').split(',').map((s) => s.trim()).filter(Boolean);
-      if (!keys.length) return;
-      for (const k of keys) { state.userAllow.add(k); state.userBlock.delete(k); }
-      sendMessage({ type: 'markChannel', list: 'userAllow', action: 'add', keys });
-      scheduleScan(30);
-    }
-  }
-
   function patchHistory() {
     for (const method of ['pushState', 'replaceState']) {
       const orig = history[method];
@@ -679,7 +526,6 @@
     patchHistory();
     window.addEventListener('yt-navigate-finish', onUrlMaybeChanged);
     window.addEventListener('popstate', onUrlMaybeChanged);
-    document.addEventListener('click', onDocumentClick, true);
     const mo = new MutationObserver(() => scheduleScan(220));
     try {
       mo.observe(document.documentElement, { childList: true, subtree: true });

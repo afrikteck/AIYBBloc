@@ -42,21 +42,17 @@ blocage manuel de chaîne reste prioritaire. Les contenus générés ordinaires
 (musique, films, histoires, ASMR IA…) ne correspondent pas à ces motifs et
 restent filtrés normalement.
 
-Les réglages sont dans le popup (activation, mode d'action, sensibilité,
-signaux, bandeau page vidéo).
+Tout se règle dans le popup de l'extension (activation, sensibilité, signaux
+de détection, mise à jour des filtres et statistiques d'activité).
 
-### Modes d'action
+### Interface invisible
 
-- **Masquer (titre seul)** : la carte est retirée de l'interface et remplacée
-  par une simple ligne compacte contenant uniquement le titre de la vidéo,
-  sans encart ni boutons.
-- **Atténuer la carte** : carte grisée et désaturée, sans encart
-  supplémentaire.
-- **Badge seulement** : la carte reste lisible, un petit badge « IA » signale
-  le filtrage.
-
-Sur une page de lecture, un bandeau compact d'une ligne rappelle que la vidéo
-est signalée.
+L'extension n'injecte **aucun élément visible** dans YouTube : pas d'encart,
+pas de bandeau, pas de badge, pas de bouton et pas de ligne « vidéo filtrée ».
+Une vidéo filtrée est simplement retirée de la liste ; les autres cartes
+restent naturelles et la page garde son apparence habituelle, comme si rien ne
+s'était passé. L'utilisateur ne voit le fonctionnement de l'extension que
+s'il ouvre volontairement son popup.
 
 ## Installation
 
