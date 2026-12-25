@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AIYBBloc — Filtre IA pour YouTube",
   "short_name": "AIYBBloc",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Masque les contenus YouTube générés par IA, sans masquer les tutoriels, tests et actualités IA.",
   "icons": {
     "16": "icons/icon16.png",

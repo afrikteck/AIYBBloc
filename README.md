@@ -24,9 +24,12 @@ votre navigateur, sans compte tiers ni service externe.
   reconstructions historiques IA, films et drames générés, musiques
   synthétiques, voix clonées, dessins et images artificielles sont retirés ;
   les tutoriels et actualités IA restent visibles.
-- **Interface totalement invisible** : aucune popup, aucun bandeau, aucun
-  badge, aucune ligne « filtrée » dans YouTube. Les cartes concernées sont
-  simplement retirées et la page garde son aspect naturel.
+- **Interface totalement invisible** : aucune popup, aucun bandeau, aucune
+  ligne « filtrée » dans YouTube. Les cartes concernées sont simplement
+  retirées et la page garde son aspect naturel.
+- **Compteur sur l'icône** : comme uBlock Origin, l'icône AIYBBloc affiche le
+  nombre de contenus IA masqués sur la page YouTube en cours, avec une infobulle
+  détaillée ; le compteur s'efface quand la page ne contient rien à filtrer.
 - **Détection multi-signaux** : label officiel YouTube, liste de chaînes
   vérifiées, mots-clés pondérés et chaînes apprises automatiquement.
 - **Filtres dynamiques** : les listes de chaînes et les règles sont mises à
