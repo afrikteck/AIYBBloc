@@ -42,6 +42,10 @@ test('manifeste embarqué valide et règles compilées', () => {
   assert.ok(compiled.titleRules.length >= 5);
   assert.ok(compiled.channelNameRules.length >= 1);
   assert.ok(compiled.label.articleIds.includes('15447836'));
+  assert.ok(manifest.education && Array.isArray(manifest.education.channels));
+  assert.ok(compiled.educationChannels.size >= 10);
+  assert.ok(compiled.educationRe instanceof RegExp);
+  assert.ok(compiled.channelEducationRe instanceof RegExp);
 });
 
 test('label officiel : bloque même sans autre signal', () => {
@@ -128,6 +132,52 @@ test('mots-clés : exceptions tutorial / how to', () => {
   assert.equal(AIYB.evaluateItem({ videoId: 'aaaaaaaaaaa', title: 'AI Music Video 2026', channelId: 'UCx' }, ctx).verdict, 'block');
   assert.notEqual(AIYB.evaluateItem({ videoId: 'aaaaaaaaaaa', title: 'AI Music Tutorial for Beginners', channelId: 'UCx' }, ctx).verdict, 'block');
   assert.notEqual(AIYB.evaluateItem({ videoId: 'aaaaaaaaaaa', title: 'How to make AI music with Suno', channelId: 'UCx' }, ctx).verdict, 'block');
+});
+
+test('contenus pédagogiques et actualités IA : jamais filtrés, même avec label', () => {
+  const fx = filtersWith({});
+  assert.ok(fx.educationRe instanceof RegExp);
+  assert.ok(fx.educationChannels.size > 0);
+  const eduChan = manifest.education.channels[0];
+  const ctx = {
+    settings: AIYB.DEFAULT_SETTINGS,
+    filters: fx,
+    labels: {
+      edu00000001: { ai: true, ts: Date.now() },
+      tut00000001: { ai: true, ts: Date.now() },
+      gen00000001: { ai: true, ts: Date.now() }
+    },
+    learned: { 'id:UCedu': ['a', 'b'] }
+  };
+  const eduVideo = AIYB.evaluateItem(
+    { videoId: 'edu00000001', title: 'Suno v6.1 est arrivé !', channelId: eduChan.id, handle: eduChan.handle, channelName: eduChan.name },
+    ctx
+  );
+  assert.equal(eduVideo.blocked, false);
+  assert.equal(eduVideo.educational, true);
+  const tutorial = AIYB.evaluateItem(
+    { videoId: 'tut00000001', title: 'Tutoriel Suno AI pour débutants (2026)', channelId: 'UC09OjGkeQzJqo9TePo6xMWw' },
+    ctx
+  );
+  assert.equal(tutorial.blocked, false);
+  const generated = AIYB.evaluateItem(
+    { videoId: 'gen00000001', title: 'TIMBER | African Makossa x Amapiano | AI Music Video 2026', channelId: 'UC09OjGkeQzJqo9TePo6xMWw' },
+    ctx
+  );
+  assert.equal(generated.blocked, true);
+  for (const title of [
+    'COURS (2026) – Un thriller de survie',
+    'HE’S A BILLIONAIRE DISGUISED AS A JANITOR TO TEST HER LOVE!',
+    'Naruto vs Boruto | Full Fight (Fan AI Animation)'
+  ]) {
+    const r = AIYB.evaluateItem({ videoId: 'gen00000001', title, channelId: 'UCzzz' }, ctx);
+    assert.equal(r.blocked, true, 'ne doit pas être exempté : ' + title);
+  }
+  const manual = AIYB.evaluateItem(
+    { videoId: 'edu00000001', title: 'Tutoriel Suno', channelId: eduChan.id },
+    Object.assign({}, ctx, { userBlock: ['id:' + eduChan.id] })
+  );
+  assert.equal(manual.blocked, true);
 });
 
 test('chaînes apprises : seuil et exclusion du nom seul', () => {
@@ -270,6 +320,9 @@ test('manifeste : chaînes uniques, identifiants valides et mots-clés compilabl
 test('manifeste : entrées malformées rejetées ou ignorées sans casser', () => {
   assert.equal(AIYB.validateManifest({ schema: 1, version: 'x', channels: 'oops' }), 'channels doit être une liste');
   assert.equal(AIYB.validateManifest({ schema: 1, version: 'x', keywords: { title: 'oops' } }), 'keywords.title invalide');
+  assert.equal(AIYB.validateManifest({ schema: 1, version: 'x', education: 'oops' }), 'education invalide');
+  assert.equal(AIYB.validateManifest({ schema: 1, version: 'x', education: { exclude: 42 } }), 'education.exclude invalide');
+  assert.equal(AIYB.validateManifest({ schema: 1, version: 'x', education: { channels: 'oops' } }), 'education.channels invalide');
   const fx = AIYB.compileFilters({
     schema: 1, version: 'bad', channels: [null, 42, { id: 'trop-court' }, { handle: '@ok' }],
     keywords: { title: [{ pattern: '(((' }, { pattern: 'ok', weight: 9, reason: 'test' }] }

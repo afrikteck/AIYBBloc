@@ -41,8 +41,11 @@
   AIYB.EMPTY_FILTERS = Object.freeze({
     version: 'aucune',
     updated: null,
-    channels: { byId: new Map(), byHandle: new Map(), byName: new Map() },
-    allow: { byId: new Map(), byHandle: new Map(), byName: new Map() },
+    channels: { byId: new Map(), byHandle: new Map(), byName: new Map(), size: 0 },
+    allow: { byId: new Map(), byHandle: new Map(), byName: new Map(), size: 0 },
+    educationChannels: { byId: new Map(), byHandle: new Map(), byName: new Map(), size: 0 },
+    educationRe: null,
+    channelEducationRe: null,
     titleRules: [],
     channelNameRules: [],
     label: AIYB.DEFAULT_LABEL_RULES,
@@ -138,7 +141,7 @@
       // Exceptions optionnelles : « AI Music Tutorial » ou « comment créer un
       // son avec l'IA » ne sont pas des contenus générés par IA.
       let notRe = null;
-      if (typeof raw.exclude === 'string' && raw.exclude && raw.exclude.length <= 1200) {
+      if (typeof raw.exclude === 'string' && raw.exclude && raw.exclude.length <= 2000) {
         try {
           notRe = new RegExp(raw.exclude, flags);
         } catch (_) {
@@ -161,8 +164,27 @@
     const m = manifest && typeof manifest === 'object' ? manifest : {};
     const channels = emptyChannelSet();
     const allow = emptyChannelSet();
+    const educationChannels = emptyChannelSet();
     addChannelEntries(channels, m.channels);
     if (m.allow && Array.isArray(m.allow.channels)) addChannelEntries(allow, m.allow.channels);
+    const education = m.education && typeof m.education === 'object' && !Array.isArray(m.education) ? m.education : {};
+    if (Array.isArray(education.channels)) addChannelEntries(educationChannels, education.channels);
+    let educationRe = null;
+    if (typeof education.exclude === 'string' && education.exclude && education.exclude.length <= 4000) {
+      try {
+        educationRe = new RegExp(education.exclude, 'iu');
+      } catch (_) {
+        educationRe = null;
+      }
+    }
+    let channelEducationRe = null;
+    if (typeof education.channelExclude === 'string' && education.channelExclude && education.channelExclude.length <= 4000) {
+      try {
+        channelEducationRe = new RegExp(education.channelExclude, 'iu');
+      } catch (_) {
+        channelEducationRe = null;
+      }
+    }
     const kw = m.keywords && typeof m.keywords === 'object' ? m.keywords : {};
     const label = Object.assign({}, AIYB.DEFAULT_LABEL_RULES, m.youtubeLabel && typeof m.youtubeLabel === 'object' ? m.youtubeLabel : {});
     if (!Array.isArray(label.articleIds) || !label.articleIds.length) label.articleIds = [DISCLOSURE_ARTICLE];
@@ -173,6 +195,9 @@
       updated: typeof m.updated === 'string' ? m.updated : null,
       channels,
       allow,
+      educationChannels,
+      educationRe,
+      channelEducationRe,
       titleRules: compileKeywordRules(kw.title),
       channelNameRules: compileKeywordRules(kw.channelName),
       label,
@@ -195,6 +220,14 @@
     }
     if (m.allow !== undefined && (typeof m.allow !== 'object' || Array.isArray(m.allow))) return 'allow invalide';
     if (m.allow && m.allow.channels !== undefined && !Array.isArray(m.allow.channels)) return 'allow.channels invalide';
+    if (m.education !== undefined) {
+      if (!m.education || typeof m.education !== 'object' || Array.isArray(m.education)) return 'education invalide';
+      if (m.education.channels !== undefined && !Array.isArray(m.education.channels)) return 'education.channels invalide';
+      if (m.education.exclude !== undefined && typeof m.education.exclude !== 'string') return 'education.exclude invalide';
+      if (typeof m.education.exclude === 'string' && m.education.exclude.length > 4000) return 'education.exclude trop long';
+      if (m.education.channelExclude !== undefined && typeof m.education.channelExclude !== 'string') return 'education.channelExclude invalide';
+      if (typeof m.education.channelExclude === 'string' && m.education.channelExclude.length > 4000) return 'education.channelExclude trop long';
+    }
     return null;
   }
 
@@ -251,12 +284,36 @@
       return { verdict: 'off', blocked: false, allowlisted: false, score: 0, reasons: [] };
     }
 
+    const title = String((item && item.title) || '');
+    const chanName = String((item && item.channelName) || '');
+    const manualBlock = fullKeys.some((k) => userBlock.has(k));
+
+    // Contenus pédagogiques / actualités et innovations IA : on ne masque pas
+    // les tutoriels, tests, présentations d'outils ou annonces, même si YouTube
+    // a apposé le label IA (les démos y sont souvent étiquetées). Un blocage
+    // manuel de chaîne reste prioritaire.
+    if (!manualBlock) {
+      let educational = !!lookupChannelEntry(filters.educationChannels, fullKeys);
+      if (!educational && title && filters.educationRe) {
+        filters.educationRe.lastIndex = 0;
+        if (filters.educationRe.test(title)) educational = true;
+      }
+      const chanEduRe = filters.channelEducationRe || filters.educationRe;
+      if (!educational && chanName && chanEduRe) {
+        chanEduRe.lastIndex = 0;
+        if (chanEduRe.test(chanName)) educational = true;
+      }
+      if (educational) {
+        return { verdict: 'allow', blocked: false, allowlisted: true, educational: true, score: 0, reasons: [] };
+      }
+    }
+
     const reasons = [];
     const labelEntry = item && item.videoId ? labels[item.videoId] : null;
     if (settings.useLabels && labelEntry && labelEntry.ai === true) {
       reasons.push({ source: 'label', weight: 1, label: 'Label YouTube : sons ou images modifiés ou générés par IA' });
     }
-    if (fullKeys.some((k) => userBlock.has(k))) {
+    if (manualBlock) {
       reasons.push({ source: 'user-channel', weight: 1, label: 'Chaîne bloquée manuellement' });
     }
     if (settings.useChannels) {
@@ -281,7 +338,6 @@
       }
     }
     if (settings.useKeywords) {
-      const title = String((item && item.title) || '');
       if (title) {
         for (const rule of filters.titleRules) {
           rule.re.lastIndex = 0;
@@ -293,7 +349,6 @@
           reasons.push({ source: 'keyword-title', weight: rule.weight, label: 'Titre : ' + rule.reason });
         }
       }
-      const chanName = String((item && item.channelName) || '');
       if (chanName) {
         for (const rule of filters.channelNameRules) {
           rule.re.lastIndex = 0;

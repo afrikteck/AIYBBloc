@@ -65,9 +65,33 @@ def check_video(video_id: str) -> dict:
     return out
 
 
+def protected_keys(manifest: dict) -> set:
+    """Chaînes autorisées ou pédagogiques : à ne jamais ajouter à la liste IA."""
+    keys = set()
+    groups = [(manifest.get("allow") or {}).get("channels", []), (manifest.get("education") or {}).get("channels", [])]
+    for group in groups:
+        for e in group:
+            if isinstance(e, str):
+                keys.add(e.lower())
+            elif isinstance(e, dict):
+                for field in ("id", "handle", "name"):
+                    if e.get(field):
+                        keys.add(str(e[field]).lower())
+    return keys
+
+
+def is_protected(keys: set, entry: dict) -> bool:
+    for field in ("id", "handle", "name"):
+        v = entry.get(field)
+        if v and str(v).lower() in keys:
+            return True
+    return False
+
+
 def load_entries(source: str, candidates_path: str, manifest_path: str, min_search_labeled: int) -> list[dict]:
     with open(manifest_path, "r", encoding="utf-8") as fh:
         manifest = json.load(fh)
+    protected = protected_keys(manifest)
     entries = []
     seen = set()
     for e in manifest.get("channels", []):
@@ -88,6 +112,8 @@ def load_entries(source: str, candidates_path: str, manifest_path: str, min_sear
             cand = {}
         for c in cand.get("channels", []):
             if c.get("labeled", 0) < min_search_labeled:
+                continue
+            if is_protected(protected, c):
                 continue
             key = c.get("id") or c.get("handle")
             if not key or key in seen:
@@ -208,17 +234,12 @@ def main() -> int:
                 by_key[e] = {"id": e}
             elif isinstance(e, dict):
                 by_key[e.get("id") or e.get("handle")] = dict(e)
-        allow_keys = set()
-        for e in (manifest.get("allow") or {}).get("channels", []):
-            if isinstance(e, str):
-                allow_keys.add(e)
-            elif isinstance(e, dict):
-                allow_keys.add(e.get("id") or e.get("handle"))
+        protected = protected_keys(manifest)
         today = dt.date.today().isoformat()
         added = updated = removed = 0
         for c in report:
             key = c.get("id") or c.get("handle")
-            if not key or key in allow_keys:
+            if not key or is_protected(protected, c):
                 continue
             if not c["verified"]:
                 continue

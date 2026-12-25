@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "AIYBBloc — filtres dynamiques",
-  "version": "2026.12.25.130829",
+  "version": "2026.12.25.131605",
   "updated": "2026-12-25",
   "ttl_hours": 6,
   "youtubeLabel": {
@@ -17,6 +17,131 @@
       "Des sons ou des images ont été modifiés ou entièrement générés"
     ]
   },
+  "education": {
+    "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|masterclass(?:es)?|astuces?|tips?|tricks?|d[ée]butants?|beginners?|explained|explainers?|comprendre|explication[s]?|d[ée]cryptage|overview|walkthrough|d[ée]mo(?:nstration)?|unboxing|comparatifs?|comparisons?|choisir|news|actus|actualit[ée]s?|infos?|veille|nouveaut[ée]s?|updates?|mise[s]?\\s+[àa]\\s+jour|lancements?|launch(?:ed|es)?|releases?|annonces?|announcements?|d[ée]voile|unveil(?:s|ed)?|introducing|innovation[s]?|avanc[ée]es?|progr[èe]s|breakthroughs?|roadmaps?|tendances?|trends?|webinaires?|webinars?|keynotes?|conf[ée]rences?|mon[ée]tisation|monetization|freelance|marketing|seo|productivit[ée]|productivity|side\\s+hustle|startups?|entrepreneur(?:s|iat)?|recrutement|hiring|openai|anthropic|chatgpt|gemini|copilot|deepseek|mistral|first\\s+look|hands[- ]on|deep\\s+dive|breakdown|worth\\s+it|should\\s+you|beginner|i\\s+tested|we\\s+tested|behind\\s+the\\s+scenes|coulisses|making\\s+of|making\\s+(?:an?\\s+)?ai|r[ée]cap(?:itulatif)?|le\\s+point\\s+tech|tech\\s+news|veille\\s+tech|premier\\s+avis|test\\s+pro|reviews?)(?![a-zàâçéèêëîïôûùüÿœ])|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai|fonctionne|marche|d[ée]marrer|installer|configurer|transformer)|\\bj['’]ai\\s+(?:cr[ée][ée]|test[ée]|essay[ée]|enregistr[ée]|compos[ée]|produit)|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bma[îi]triser\\b|\\bdompter\\b|\\bc['’]est\\s+quoi\\b|\\bqu['’]est-ce\\s+que\\b|\\bwhy\\s+(?:ai|we|you|it)\\b|\\bhow\\s+(?:i|we|they|it|does|do)\\b|\\btest\\s+(?:de|du|des|d['’]|complet|comparatif|produit|outil|appli|gratuit|pro)\\b|\\btest[ée]e?s?\\b|\\bcours\\s+(?:de|d['’]|du|en|sur|gratuit|complet)\\b|\\ble[çc]on\\s+(?:de|sur|d['’]|compl[èe]te|gratuite)\\b|\\b(?:apprendre|learn(?:ing)?)\\s+(?:l['’]\\s*|la\\s+|le\\s+|les\\s+|à\\s+|a\\s+|ai\\b|ia\\b|chatgpt|midjourney|suno|to\\s+use|how\\s+to)|\\boutils?\\s+(?:d['’]\\s*|de\\s+|pour\\s+|ia\\b|ai\\b)|\\blogs?iciels?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bplateformes?\\s+(?:d['’]\\s*|de\\s+|ia\\b|ai\\b)|\\bapps?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\bapplications?\\s+(?:ia|ai|d['’]\\s*ia|de\\s+g[ée]n[ée]ration)|\\banalyse\\s+(?:compl[èe]te|d[ée]taill[ée]e|approfondie)\\b|\\binterview\\s+(?:de|du|d['’]|avec|exclusive|choc)\\b",
+    "channelExclude": "\\b(?:tutorials?|tutoriels?|tutos?|formations?|academy|acad[ée]mie|school|[ée]cole|universit[ée]|institut|news|actus|actualit[ée]s?|tips?|astuces?|reviews?|automation|podcast|business|learn(?:ing)?|education|[ée]ducation)(?![a-zàâçéèêëîïôûùüÿœ])",
+    "channels": [
+      {
+        "id": "UCu1zTdgFN9XRUo_pNE-E5OQ",
+        "handle": "@africaamaze",
+        "name": "Africa Amaze",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UC7epYXoxGQlErIpBOYoCj9A",
+        "handle": "@aiautomationlabs",
+        "name": "AI Automation Labs",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCE0sDgRCLFWrEuc6TIiGsng",
+        "handle": "@alerteia",
+        "name": "Alerte IA",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCSv6yFaQNXsREPp8wTErxrQ",
+        "handle": "@allinoneideaexchange",
+        "name": "ALL In One Idea Exchange",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCSKpgK7oMtZNE7Go9D85qgA",
+        "handle": "@builtfromnothingnob",
+        "name": "Built From Nothing",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCeepBVc08pwpymSh6rUFvDQ",
+        "handle": "@aimusicpreneur",
+        "name": "Chris Wieduwilt (The AI Musicpreneur)",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCOGlIoVTya6oBHdcYyOXJJA",
+        "handle": "@georgeclicks",
+        "name": "George Clicks",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCh13OyDSm-Kb8ij3yZArtFg",
+        "handle": "@higgsfieldai",
+        "name": "Higgsfield AI",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UC1KhJt_bOM0o3nQpq2IWXLA",
+        "handle": "@higgsfieldanimation",
+        "name": "Higgsfield Animation",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UC3rD8YrmM2Q9UIqBP7abDIA",
+        "handle": "@invisiblesystemhq",
+        "name": "Invisible System",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCG0sRL6J1x62Y-FQTrJmP1w",
+        "handle": "@noisygroup",
+        "name": "JOEY",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCDHy_qf3CJ8azlfbJKEGIHw",
+        "handle": "@kaye.creates",
+        "name": "kaye.creatives",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCv3ZocWMnZw3aljHs4irOzA",
+        "handle": "@malvaai",
+        "name": "Malva AI",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCldnLLYMXEISsAtGEV7UPzQ",
+        "handle": "@sanji_chien",
+        "name": "Sanji Nai-Chien",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCX6feGqpBoJ9vbZJTlVUVjQ",
+        "handle": "@sunozoneai",
+        "name": "Suno Zone",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCg_jCDmpxYbwv6PIikLUe-Q",
+        "handle": "@teki.english",
+        "name": "TEKI English",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      },
+      {
+        "id": "UCd0PDml4X0ZwpUPEcl30JPA",
+        "handle": "@vikasbhaitech01",
+        "name": "Vikas bhai tech",
+        "reason": "Contenu pédagogique / actualité IA (jamais filtré par chaîne)",
+        "added": "2026-12-25"
+      }
+    ]
+  },
   "channels": [
     {
       "id": "UCT-AyqKMevOEE7Vmtnu7Vgg",
@@ -29,13 +154,6 @@
       "id": "UCTEtS4XaJE1jwnGJusTz_vg",
       "handle": "@acousticpulse_02",
       "name": "Acoustic Pulse",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCu1zTdgFN9XRUo_pNE-E5OQ",
-      "handle": "@africaamaze",
-      "name": "Africa Amaze",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -58,13 +176,6 @@
       "handle": "@aiasmrrealms",
       "name": "AI ASMR Realms",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UC7epYXoxGQlErIpBOYoCj9A",
-      "handle": "@aiautomationlabs",
-      "name": "AI Automation Labs",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
       "added": "2026-12-25"
     },
     {
@@ -110,20 +221,6 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UCE0sDgRCLFWrEuc6TIiGsng",
-      "handle": "@alerteia",
-      "name": "Alerte IA",
-      "reason": "Label IA YouTube (4/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCSv6yFaQNXsREPp8wTErxrQ",
-      "handle": "@allinoneideaexchange",
-      "name": "ALL In One Idea Exchange",
-      "reason": "Label IA YouTube (7/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UChxAoDoeE_tdHs6v8um-lUQ",
       "handle": "@aiasmratlas",
       "name": "ASMR Atlas",
@@ -145,13 +242,6 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UCSKpgK7oMtZNE7Go9D85qgA",
-      "handle": "@builtfromnothingnob",
-      "name": "Built From Nothing",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UCINiuocusMNm66kRpNN3kMg",
       "handle": "@butterbloom01",
       "name": "ButterBloom",
@@ -162,13 +252,6 @@
       "id": "UC09OjGkeQzJqo9TePo6xMWw",
       "handle": "@charlesaiart",
       "name": "Charles AI Art",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCeepBVc08pwpymSh6rUFvDQ",
-      "handle": "@aimusicpreneur",
-      "name": "Chris Wieduwilt (The AI Musicpreneur)",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -243,13 +326,6 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UCOGlIoVTya6oBHdcYyOXJJA",
-      "handle": "@georgeclicks",
-      "name": "George Clicks",
-      "reason": "Label IA YouTube (4/7 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UCB5bSDtlebAiUMEsXgvKbFQ",
       "handle": "@goldencourtyardtv",
       "name": "Golden Courtyard TV",
@@ -267,20 +343,6 @@
       "id": "UCD-nfm9SCJL4k7C34Dr7vKw",
       "handle": "@heartechoaimusic",
       "name": "HeartEcho AI Music",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCh13OyDSm-Kb8ij3yZArtFg",
-      "handle": "@higgsfieldai",
-      "name": "Higgsfield AI",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UC1KhJt_bOM0o3nQpq2IWXLA",
-      "handle": "@higgsfieldanimation",
-      "name": "Higgsfield Animation",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -306,30 +368,9 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UC3rD8YrmM2Q9UIqBP7abDIA",
-      "handle": "@invisiblesystemhq",
-      "name": "Invisible System",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCG0sRL6J1x62Y-FQTrJmP1w",
-      "handle": "@noisygroup",
-      "name": "JOEY",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UCxvWabMqFL0kQ27H3pGgz5w",
       "handle": "@karmaaifilms",
       "name": "Karma ai films",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCDHy_qf3CJ8azlfbJKEGIHw",
-      "handle": "@kaye.creates",
-      "name": "kaye.creatives",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -372,13 +413,6 @@
       "id": "UCpinW7ZtzS1BfJurYcUPdlQ",
       "handle": "@lenversstories",
       "name": "L’ENVERS STORIES",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCv3ZocWMnZw3aljHs4irOzA",
-      "handle": "@malvaai",
-      "name": "Malva AI",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -453,13 +487,6 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UCldnLLYMXEISsAtGEV7UPzQ",
-      "handle": "@sanji_chien",
-      "name": "Sanji Nai-Chien",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UCOsf3vEnKoGtX88lhX6mcig",
       "handle": "@silenteuphoria",
       "name": "Silent Euphoria",
@@ -484,13 +511,6 @@
       "id": "UCqgLd5iEi7hTBjy7L3EOWug",
       "handle": "@skylight215",
       "name": "SkyLight",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCX6feGqpBoJ9vbZJTlVUVjQ",
-      "handle": "@sunozoneai",
-      "name": "Suno Zone",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -530,13 +550,6 @@
       "added": "2026-12-25"
     },
     {
-      "id": "UCg_jCDmpxYbwv6PIikLUe-Q",
-      "handle": "@teki.english",
-      "name": "TEKI English",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
       "id": "UC_nj6WzkSi5qp_goeazd8vg",
       "handle": "@thefinalframe-j2e",
       "name": "THE FINAL FRAME",
@@ -568,13 +581,6 @@
       "id": "UCqM1J6bXg5sqPZMZsmvxNWg",
       "handle": "@vihannah-aiart",
       "name": "Vihannah",
-      "reason": "Label IA YouTube (8/8 vidéos récentes)",
-      "added": "2026-12-25"
-    },
-    {
-      "id": "UCd0PDml4X0ZwpUPEcl30JPA",
-      "handle": "@vikasbhaitech01",
-      "name": "Vikas bhai tech",
       "reason": "Label IA YouTube (8/8 vidéos récentes)",
       "added": "2026-12-25"
     },
@@ -629,46 +635,34 @@
       {
         "pattern": "\\b(?:made|generated|created|produced|written|composed|voiced|sung|animated|narrated)\\s+(?:with|by|using)\\s+(?:an?\\s+)?(?:ai|a\\.i\\.|artificial intelligence)\\b",
         "weight": 0.95,
-        "reason": "mention explicite « made/generated with AI »",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "mention explicite « made/generated with AI »"
       },
       {
         "pattern": "\\b(?:ai|a\\.i\\.)[\\s_-]+(?:generated|created|composed|written|voiced|synthesized|music|songs?|covers?|art|films?|movies?|stor(?:y|ies)|voice|vocals?|lyrics|videos?|animations?|slop|dance|anthem|beats?|tracks?|albums?|artists?|singers?|remix|playlists?|asmr|documentar(?:y|ies)|facts?|trailers?|shorts?)\\b",
         "weight": 0.9,
-        "reason": "« AI » associé à un contenu",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "« AI » associé à un contenu"
       },
       {
         "pattern": "\\b(?:g[ée]n[ée]r[ée]e?s?|cr[ée][ée]e?s?|compos[ée]e?s?|[ée]crite?s?|produite?s?|faite?s?|r[ée]alis[ée]e?s?)\\s+(?:par|avec|via|gr[âa]ce [àa])\\s+(?:l['’]\\s*)?(?:ia|a\\.i\\.|intelligence artificielle)\\b",
         "weight": 0.95,
-        "reason": "mention explicite « généré par IA »",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "mention explicite « généré par IA »"
       },
       {
         "pattern": "\\b(?:ia|intelligence artificielle)[\\s_-]+(?:g[ée]n[ée]r[ée]e?|musique|chansons?|voix|films?|histoires?|art|clips?|covers?|animations?|documentaires?)(?![a-zàâçéèêëîïôûùüÿœ])",
         "weight": 0.9,
-        "reason": "« IA » associé à un contenu",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
-      },
-      {
-        "pattern": "\\b(?:suno|udio|riffusion|elevenlabs|midjourney|dall-?e|stable diffusion|sora|veo|runway|kling|pika|luma)\\b",
-        "weight": 0.88,
-        "reason": "outil de génération IA nommé",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "« IA » associé à un contenu"
       },
       {
         "pattern": "#(?:ai|ia)(?:art|music|musique|cover|song|film|generated|g[ée]n[ée]r[ée]|video|videos|content|slop)(?![a-zàâçéèêëîïôûùüÿœ])",
         "weight": 0.92,
-        "reason": "hashtag IA explicite",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "hashtag IA explicite"
       }
     ],
     "channelName": [
       {
         "pattern": "\\b(?:ai|ia)[\\s_.-]*(?:music|songs?|art|studio|labs?|films?|stories|story|voice|generated|world|beats|tracks?|vibes?|anthems?|cover|loops?|tunes?|melodies|m[ée]lodie|covers?)\\b",
         "weight": 0.85,
-        "reason": "marqueur IA dans le nom",
-        "exclude": "\\b(?:tutorials?|tutoriels?|tutos?|how\\s+to|guides?|formations?|cours|masterclass(?:es)?|astuces?|d[ée]butants?|explained|explainers?|reviews?|comparatifs?|comparisons?|news|actus|actualit[ée]s?|reportages?|enqu[êe]tes?|workflow|making)\\b|\\bcomment\\s+(?:cr[ée]er|faire|utiliser|l['’]utiliser|g[ée]n[ée]rer|r[ée]aliser|j['’]ai)\\b|\\bje\\s+teste\\b|\\bcr[ée]ez\\b|\\bj['’]ai\\s+(?:cr[ée][ée]|fait|compos[ée]|produit|enregistr[ée])(?![a-zàâçéèêëîïôûùüÿœ])"
+        "reason": "marqueur IA dans le nom"
       }
     ]
   }
