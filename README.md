@@ -58,6 +58,18 @@ s'il ouvre volontairement son popup.
 
 ### Firefox (version recommandée)
 
+#### Installation permanente (recommandée)
+
+Télécharger le paquet **signé par Mozilla** depuis les
+[versions publiées](https://github.com/afrikteck/AIYBBloc/releases/latest) :
+`AIYBBloc-<version>-firefox-signed.xpi`, puis l'ouvrir dans Firefox
+(ou `about:addons` → roue dentée → **Installer depuis un fichier**).
+
+L'extension reste ensuite active après fermeture de Firefox et redémarrage de
+la machine. Elle est signée pour Firefox sans être répertoriée sur AMO.
+
+#### Installation depuis les sources (développement)
+
 1. Construire l'extension :
 
    ```bash
@@ -69,10 +81,19 @@ s'il ouvre volontairement son popup.
    `dist/firefox/manifest.json`.
 4. Épingler l'icône AIYBBloc dans la barre d'outils.
 
+Cette méthode temporaire disparaît à la fermeture complète de Firefox.
 Le dossier `dist/firefox/` utilise une page d'arrière-plan événementielle
 (`background.scripts`), adaptée à Firefox. L'archive
 `dist/AIYBBloc-<version>-firefox.zip` sert de base pour une soumission sur
 addons.mozilla.org (signature obligatoire pour une installation permanente).
+
+### Mises à jour
+
+Les mises à jour de **code** nécessitent une nouvelle version (ex. `0.1.1`),
+un nouvel envoi sur le Pôle développeur AMO avec les mêmes identifiants, puis
+la publication du nouveau `.xpi` signé dans une release GitHub. Les mises à
+jour des **filtres** (chaînes, mots-clés, règles IA) sont automatiques via
+`filters/manifest.json`, sans nouvelle version de l'extension.
 
 ### Chromium / Chrome
 
