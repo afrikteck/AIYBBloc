@@ -3,7 +3,7 @@
   "name": "AIYBBloc — Filtre IA pour YouTube",
   "short_name": "AIYBBloc",
   "version": "0.1.0",
-  "description": "Masque les vidéos YouTube générées ou modifiées par IA : label officiel, liste de chaînes et règles dynamiques.",
+  "description": "Masque les contenus YouTube générés par IA, sans masquer les tutoriels, tests et actualités IA.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

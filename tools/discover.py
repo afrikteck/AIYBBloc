@@ -174,16 +174,19 @@ def write_manifest(path: str, data: dict, min_labeled: int = 2) -> None:
             existing[entry] = {"id": entry}
         elif isinstance(entry, dict) and entry.get("id"):
             existing[entry["id"]] = dict(entry)
-    allow_ids = set()
-    for entry in (manifest.get("allow") or {}).get("channels", []):
-        if isinstance(entry, str):
-            allow_ids.add(entry)
-        elif isinstance(entry, dict) and entry.get("id"):
-            allow_ids.add(entry["id"])
+    protected = set()
+    for group in ((manifest.get("allow") or {}).get("channels", []), (manifest.get("education") or {}).get("channels", [])):
+        for entry in group:
+            if isinstance(entry, str):
+                protected.add(entry.lower())
+            elif isinstance(entry, dict):
+                for field in ("id", "handle", "name"):
+                    if entry.get(field):
+                        protected.add(str(entry[field]).lower())
     added = 0
     today = dt.date.today().isoformat()
     for c in data.get("channels", []):
-        if c["id"] in allow_ids:
+        if any(c.get(field) and str(c[field]).lower() in protected for field in ("id", "handle", "name")):
             continue
         ok = c["labeled"] >= 3 or (
             c["labeled"] >= min_labeled and c["total"] > 0 and (c["labeled"] / c["total"]) >= 0.5

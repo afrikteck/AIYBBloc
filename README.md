@@ -1,8 +1,12 @@
 # AIYBBloc — Filtre IA pour YouTube
 
-Extension de navigateur (Firefox et Chromium) qui masque ou atténue les vidéos
-YouTube générées ou modifiées par IA. Tout fonctionne localement dans votre
-navigateur, sans compte tiers ni service externe.
+Extension de navigateur (Firefox et Chromium) qui masque ou atténue les
+contenus YouTube **générés ou modifiés par IA** (musiques, films, histoires,
+voix, images, ASMR synthétiques…). Elle ne masque **pas** les vidéos pour
+apprendre à utiliser l'IA, les tutoriels, les tests d'outils, ni les actualités
+et innovations sur l'IA : ce sont des contenus utiles, pas du contenu
+synthétique. Tout fonctionne localement dans votre navigateur, sans compte tiers
+ni service externe.
 
 ## Ce que fait l'extension
 
@@ -21,6 +25,22 @@ AIYBBloc combine quatre signaux, du plus fiable au plus indicatif :
    score combiné et un seuil de sensibilité.
 4. **Chaînes apprises** — dès que deux vidéos d'une même chaîne sont vues avec
    le label IA, ses autres vidéos sont filtrées localement.
+
+### Ce qui n'est jamais masqué automatiquement
+
+Pour éviter de supprimer les contenus pédagogiques, le manifeste contient une
+section `education` :
+
+- des motifs de titre (tutoriel, guide, formation, test, avis, comparatif,
+  actualité, nouveauté, lancement, outil IA, « comment créer… », etc.) ;
+- des motifs de nom de chaîne (academy, school, news, tips, automation…) ;
+- une liste de chaînes pédagogiques / d'actualité IA vérifiées.
+
+Une vidéo qui correspond à ces critères reste visible, **même si YouTube lui a
+apposé le label IA** (les démos et tests d'outils sont souvent étiquetés). Un
+blocage manuel de chaîne reste prioritaire. Les contenus générés ordinaires
+(musique, films, histoires, ASMR IA…) ne correspondent pas à ces motifs et
+restent filtrés normalement.
 
 Vous gardez la main : bouton **Afficher** sur chaque carte filtrée,
 **Ne plus filtrer cette chaîne**, et réglages complets dans le popup
@@ -91,6 +111,11 @@ l'erreur.
     "excludeArticleIds": ["15569972"],
     "phrases": ["Altered or synthetic content", "..."]
   },
+  "education": {
+    "exclude": "regex des titres pédagogiques / actualités IA",
+    "channelExclude": "regex des noms de chaînes pédagogiques",
+    "channels": [{ "id": "UC…", "handle": "@exemple", "name": "Exemple" }]
+  },
   "channels": [
     { "id": "UC...", "handle": "@exemple", "name": "Exemple", "reason": "Label IA YouTube (10/10 vidéos récentes)", "added": "2026-12-25" }
   ],
@@ -103,6 +128,9 @@ l'erreur.
 ```
 
 - `channels` accepte un identifiant `UC…`, un handle `@…` et/ou un nom.
+- `education` protège les tutoriels, tests, actualités et innovations IA (voir
+  ci-dessus) ; `education.channels` est prioritaire sur les autres signaux
+  automatiques, sauf blocage manuel.
 - `allow.channels` a priorité absolue : une chaîne autorisée n'est jamais
   filtrée, même avec un label IA.
 - Les poids des mots-clés sont combinés (`1 - Π(1 - poids)`) et comparés au
@@ -191,6 +219,9 @@ python3 tools/check_repo.py
 
 ## Limites connues
 
+- La détection privilégie la précision : un contenu généré sans label dont le
+  titre ressemble à un tutoriel ou une actualité IA reste visible. Le bouton
+  « Bloquer cette chaîne » permet de corriger un cas isolé.
 - Le label officiel n'est pas présent dans le HTML des tuiles : l'extension
   interroge InnerTube en arrière-plan avec un cache de 7 jours. Un délai
   d'une à quelques secondes est donc possible avant qu'une carte soit filtrée.
