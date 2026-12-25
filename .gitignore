@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.zip
+*.xpi
+*.log
+.cache/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Données locales : ne jamais versionner de cookies, sessions ou profils
+cookies*.txt
+*.cookies
+*.cookie
+cookie*.json
+.env
+.env.*
+*.pem
+*.key
+profile/
+.mozilla/
+tools/out/
+tests/out/
