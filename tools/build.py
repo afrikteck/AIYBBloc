@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INCLUDE = ["src", "icons", "filters", "LICENSE", "README.md", "docs"]
+INCLUDE = ["src", "icons", "filters", "LICENSE", "README.md"]
 
 
 def copy_tree(dest: Path) -> None:
